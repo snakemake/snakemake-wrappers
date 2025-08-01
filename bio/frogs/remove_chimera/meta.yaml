@@ -1,0 +1,14 @@
+name: frogs_remove_chimera
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  Removes PCR chimera using FROGS ``remove_chimera.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+input:
+  - fasta: The cluster sequences (FASTA)
+  - biom: The abundance file for clusters by sample (BIOM)
+output:
+  - fasta: Sequences file without chimera (FASTA)
+  - biom: Abundance file without chimera (BIOM)
+  - html: The HTML file containing the graphs (HTML)

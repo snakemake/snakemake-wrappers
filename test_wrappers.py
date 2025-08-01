@@ -2652,6 +2652,20 @@ def test_frogs_denoising(run):
             )
 
 
+def test_frogs_remove_chimera(run):
+    run(
+        "bio/frogs/remove_chimera",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/remove_chimera/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 @pytest.mark.skip(reason="needs valid token since all datasets are controled")
 def test_gdc_api_bam_slicing(run):
     def check_log(log):

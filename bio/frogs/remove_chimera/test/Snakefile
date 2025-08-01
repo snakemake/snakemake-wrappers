@@ -1,0 +1,13 @@
+rule remove_chimera:
+    input:
+        fasta="results/frogs/denoising/{project}.fasta",  # required, come from denoising step
+        biom="results/frogs/denoising/{project}.biom",  # required, come from denoising step
+    output:
+        fasta="results/frogs/remove_chimera/{project}.fasta",  # output fasta without chimera
+        biom="results/frogs/remove_chimera/{project}.biom",  # output biom without chimera
+        html="results/frogs/remove_chimera/{project}.html",  # HTML report
+    log:
+        "logs/frogs/remove_chimera/{project}.log",
+    threads: 2
+    wrapper:
+        "master/bio/frogs/remove_chimera"
