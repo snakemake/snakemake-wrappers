@@ -2636,6 +2636,22 @@ def test_freebayes(run):
         )
 
 
+def test_frogs_denoising(run):
+    for source in ["archive", "R1R2"]:
+        for process in ["swarm"]:  # ["swarm", "dada2"]:
+            run(
+                "bio/frogs/denoising",
+                [
+                    "snakemake",
+                    "--cores",
+                    "1",
+                    f"results/frogs/denoising/{source}/{process}/test_dataset.biom",
+                    "--use-conda",
+                    "-F",
+                ],
+            )
+
+
 @pytest.mark.skip(reason="needs valid token since all datasets are controled")
 def test_gdc_api_bam_slicing(run):
     def check_log(log):
