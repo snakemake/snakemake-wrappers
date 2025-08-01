@@ -1,0 +1,17 @@
+rule cluster_filters:
+    input:
+        fasta="results/frogs/remove_chimera/{project}.fasta",  # required, come from remove_chimera step
+        biom="results/frogs/remove_chimera/{project}.biom",  # required, come from remove_chimera step
+    output:
+        fasta="results/frogs/cluster_filters/{project}.fasta",  # output fasta without chimera
+        biom="results/frogs/cluster_filters/{project}.biom",  # output biom without chimera
+        excluded="results/frogs/cluster_filters/{project}_excluded.tsv",  # optional, summary of excluded clusters
+        html="results/frogs/cluster_filters/{project}.html",  # HTML report
+    params:
+        min_sample_presence=1,  # keep clusters present in at least this number of samples
+        min_abundance=0.00005,  # FROGS guidelines suggest 0.005% of overall abundance
+    log:
+        "logs/frogs/cluster_filters/{project}.log",
+    threads: 2
+    wrapper:
+        "master/bio/frogs/cluster_filters"
