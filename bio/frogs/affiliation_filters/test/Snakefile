@@ -1,0 +1,24 @@
+rule affiliation_filters:
+    input:
+        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required, come from taxonomic_affiliation step
+        fasta="results/frogs/remove_chimera/{project}.fasta",  # required, come from remove_chimera step
+    output:
+        biom="results/frogs/affiliation_filters/{project}.biom",  # output biom masked/deleted ASVs
+        fasta="results/frogs/affiliation_filters/{project}.fasta",  # output fasta
+        html="results/frogs/affiliation_filters/{project}.html",  # HTML report
+        impacted="results/frogs/affiliation_filters/{project}_impacted_clusters.tsv",  # TSV file summarizes all the clusters impacted (deleted or with affiliations masked)
+        impacted_multihit="results/frogs/affiliation_filters/{project}_impacted_clusters_multihit.tsv",  # The multihit TSV file associated with impacted ASV.
+    params:
+        taxonomic_ranks="Domain Phylum Class Order Family Genus Species",  # Default value of this option
+        delete=True,
+        min_rdp_bootstrap="Species:0.8",
+        min_blast_length=150,
+        min_blast_identity=1.0,
+        min_blast_coverage=1.0,
+        max_blast_evalue=1e-150,
+        ignore_blast_taxa="g__Sarcodon" "s__Trichoderma",
+    log:
+        "logs/frogs/affiliation_filters/{project}.log",
+    threads: 2
+    wrapper:
+        "master/bio/frogs/affiliation_filters"

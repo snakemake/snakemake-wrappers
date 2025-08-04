@@ -2636,6 +2636,20 @@ def test_freebayes(run):
         )
 
 
+def test_frogs_affiliation_filters(run):
+    run(
+        "bio/frogs/affiliation_filters",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/affiliation_filters/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 def test_frogs_affiliation_stats(run):
     run(
         "bio/frogs/affiliation_stats",
