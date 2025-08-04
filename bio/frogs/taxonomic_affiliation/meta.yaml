@@ -1,0 +1,52 @@
+name: frogs_taxonomic_affiliation
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  Taxonomic affiliation of each ASV's seed by RDPtools and BLAST using FROGS 
+  ``taxonomic_affiliation.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+input:
+  - biom: The input BIOM file
+  - fasta: The input FASTA file of ASV's seed
+  - reference: >
+      Preformatted reference file (format: blast-indexed FASTA). This
+      reference is used to perform the taxonomic affiliation of each ASV's seed
+      by BLAST or RDPtools.
+output:
+  - biom: The BIOM file with added affiliation annotations from
+      blast/needleall and/or RDPtools
+  - html: The HTML file containing the graphs
+params:
+  - taxonomy_ranks: >
+      The ordered ranks levels present in the reference databank. 
+      (``Domain Phylum Class Order Family Genus Species`` by default).
+  - rdp: >
+      Use RDP classifier to affiliate ASV instead of BLAST. (Default: False)
+  - taxonomy_tag: >
+      The metadata tag used in BIOM file to store the taxonomy. Use this
+      parameter if the taxonomic affiliation has been processed by a software
+      that adds only one affiliation or if you does not have a metadata with
+      the consensus taxonomy. Not allowed with ``params.tax_consensus_tag``. 
+      (Default: None)
+  - tax_consensus_tag: >
+      The metadata tag used in BIOM file to store the consensus taxonomy. This
+      parameter is used instead of ``params.taxonomy_tag`` when you have several
+      affiliations for each ASV. (``blast_taxonomy`` by default)
+  - multiple_tag: >
+      The metadata tag used in BIOM file to store the list of possible
+      taxonomies. Use this parameter if the taxonomic affiliation has been
+      processed by a software that adds several affiliation in the BIOM file
+      (same score ambiguity in example). (None by default)
+  - bootstrap_tag: >
+      The metadata tag used in BIOM file to store the taxonomy bootstraps.
+      (None by default)
+  - identity_tag: >
+      The metadata tag used in BIOM file to store the alignment identity.
+      (None by default)
+  - coverage_tag: >
+      The metadata tag used in BIOM file to store the alignment observation
+      coverage. (None by default)
+resources:
+  - mem_gb: >
+      Java memory allocation. (Default: 2 Go)

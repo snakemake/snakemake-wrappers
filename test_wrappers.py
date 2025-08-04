@@ -2680,6 +2680,20 @@ def test_frogs_remove_chimera(run):
     )
 
 
+def test_frogs_taxonomic_affiliation(run):
+    run(
+        "bio/frogs/taxonomic_affiliation",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/taxonomic_affiliation/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 @pytest.mark.skip(reason="needs valid token since all datasets are controled")
 def test_gdc_api_bam_slicing(run):
     def check_log(log):
