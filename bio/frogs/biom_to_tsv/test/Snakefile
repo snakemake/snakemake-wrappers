@@ -1,0 +1,11 @@
+rule biom_to_tsv:
+    input:
+        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required
+        fasta="results/frogs/cluster_filters/{project}.fasta",  # optional
+    output:
+        tsv="results/frogs/biom_to_tsv/{project}_abundance.tsv",
+        multiaffi="results/frogs/biom_to_tsv/{project}_multihits.tsv",
+    log:
+        "logs/frogs/biom_to_tsv/{project}.log",
+    wrapper:
+        "master/bio/frogs/biom_to_tsv"

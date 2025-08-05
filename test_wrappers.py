@@ -2678,6 +2678,20 @@ def test_frogs_affiliation_postprocess(run):
     )
 
 
+def test_frogs_biom_to_tsv(run):
+    run(
+        "bio/frogs/biom_to_tsv",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/biom_to_tsv/test_dataset_abundance.tsv",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 def test_frogs_cluster_filters(run):
     run(
         "bio/frogs/cluster_filters",
