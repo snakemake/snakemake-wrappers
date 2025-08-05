@@ -1,0 +1,30 @@
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # bioconda
+  - frogs =5.0.2
+  - emboss =6.6.0
+  - flash =1.2.11
+  - cutadapt =2.10
+  - swarm =3.1.4
+  - vsearch =2.17.0
+  - itsx =1.1.2
+  - blast =2.16
+  - mafft =7.525
+  - fasttree =2.1.9
+  - bioconductor-dada2= 1.22.0
+  - bioconductor-phyloseq =1.38
+  - bioconductor-deseq2 =1.34.0
+  # conda-forge
+  - biopython =1.79
+  - r-base =4.1.2
+  - r-essentials =4.1
+  - r-phangorn =2.7.0
+  - r-optparse =1.6.6
+  - r-formattable
+  - r-dt =0.18
+  - r-plotly =4.9.3
+  - r-gridextra =2.3
+  - r-reticulate

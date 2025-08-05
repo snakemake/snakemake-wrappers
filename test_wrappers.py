@@ -2722,6 +2722,20 @@ def test_frogs_denoising(run):
             )
 
 
+def test_frogs_itsx(run):
+    run(
+        "bio/frogs/itsx",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/itsx/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 def test_frogs_remove_chimera(run):
     run(
         "bio/frogs/remove_chimera",

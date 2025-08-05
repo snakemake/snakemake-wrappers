@@ -1,0 +1,16 @@
+rule itsx:
+    input:
+        fasta="results/frogs/remove_chimera/{project}.fasta",  # required, come from remove_chimera step
+        biom="results/frogs/remove_chimera/{project}.biom",  # required, come from remove_chimera step
+    output:
+        fasta="results/frogs/itsx/{project}.fasta",  # output FASTA out from ITSx
+        biom="results/frogs/itsx/{project}.biom",  # output BIOM without chimera
+        removed_sequences="results/frogs/itsx/{project}_itsx_removed.fasta",  # FASTA sequences file removed
+        html="results/frogs/itsx/{project}.html",  # HTML report
+    params:
+        region="ITS1",
+    log:
+        "logs/frogs/itsx/{project}.log",
+    threads: 2
+    wrapper:
+        "master/bio/frogs/itsx"

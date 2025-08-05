@@ -1,0 +1,26 @@
+name: frogs_itsx
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  Filters an abundance file using FROGS ``itsx.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+input:
+  - biom: The input BIOM file
+  - fasta: The input FASTA file
+output:
+  - biom: The BIOM abundance file without chimera
+  - fasta: The FASTA sequences file out from ITSx
+  - removed_sequences: The FASTA sequences file removed
+  - html: The HTML file containing the graphs
+params:
+  - organism_groups: >
+      Reduce ITSx scan to specified organim groups. (``F`` for *Fungi
+      only* by default)
+  - region: >
+      Which fungal ITS region is targeted and trimmed: either ``ITS1`` or
+      ``ITS2``. Mutually exclusive with ``params.check_its_only``. (None by
+      default)
+  - check_its_only: >
+      Check only if sequences seem to be an ITS. Mutually exclusive
+      with ``params.region``. (False by default)
