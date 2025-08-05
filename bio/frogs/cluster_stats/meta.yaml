@@ -1,0 +1,26 @@
+name: frogs_cluster_stats
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  Process several metrics on abundance from a BIOM file using the FROGS ``cluster_stats.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+input:
+  - biom: The input BIOM file
+output:
+  - html: The HTML file containing the graphs
+params:
+  - hierarchical_clustering: >
+      Perform hierarchical classification on observations (False by default).
+  - distance_method: >
+      Distance method for classification (see
+      http://docs.scipy.org/doc/scipy-0.14.0/reference/generated/generated/scipy.spatial.distance.pdist.html#scipy.spatial.distance.pdist).
+      Select from 'euclidean', 'cityblock', 'seuclidean', 'sqeuclidean', 'cosine',
+      'correlation', 'hamming', 'jaccard', 'chebyshev', 'canberra',
+      'braycurtis', 'mahalanobis', 'yule', 'matching', 'dice', 'kulsinski',
+      'rogerstanimoto', 'russellrao', 'sokalmichener', 'sokalsneath',
+      'wminkowski'. ('braycurtis' by default)
+  - linkage_method: >
+      Linkage method for classification (see http://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.cluster.hierarchy.linkage.html).
+      Select from 'single', 'complete', 'average', 'weighted', 'centroid',
+      'median', 'ward'. ('average' by default)

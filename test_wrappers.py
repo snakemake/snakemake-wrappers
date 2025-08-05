@@ -2650,6 +2650,20 @@ def test_frogs_cluster_filters(run):
     )
 
 
+def test_frogs_cluster_stats(run):
+    run(
+        "bio/frogs/cluster_stats",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/cluster_stats/test_dataset.html",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 def test_frogs_denoising(run):
     for source in ["archive", "R1R2"]:
         for process in ["swarm"]:  # ["swarm", "dada2"]:
