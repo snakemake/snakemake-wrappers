@@ -2722,6 +2722,20 @@ def test_frogs_taxonomic_affiliation(run):
     )
 
 
+def test_frogs_tree(run):
+    run(
+        "bio/frogs/tree",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/tree/test_dataset.nwk",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 @pytest.mark.skip(reason="needs valid token since all datasets are controled")
 def test_gdc_api_bam_slicing(run):
     def check_log(log):

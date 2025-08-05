@@ -1,0 +1,12 @@
+rule tree:
+    input:
+        fasta="results/frogs/cluster_filters/{project}.fasta",  # required, come from cluster_filters step
+        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required, come from taxonomic_affiliation step
+    output:
+        tree="results/frogs/tree/{project}.nwk",  # Newick tree
+        html="results/frogs/tree/{project}.html",  # HTML report
+    log:
+        "logs/frogs/tree/{project}.log",
+    threads: 2
+    wrapper:
+        "master/bio/frogs/tree"
