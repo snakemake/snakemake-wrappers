@@ -1,0 +1,13 @@
+rule affiliation_postprocess:
+    input:
+        fasta="results/frogs/cluster_filters/{project}.fasta",  # required, come from cluster_filters step
+        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required, come from taxonomic_affiliation step
+    output:
+        fasta="results/frogs/affiliation_postprocess/{project}.fasta",  # output ASV fasta
+        biom="results/frogs/affiliation_postprocess/{project}.biom",  # output whith refind affiliation annotations
+        compo="results/frogs/affiliation_postprocess/{project}_composition.tsv",  # aggregated ASV composition
+    log:
+        "logs/frogs/affiliation_postprocess/{project}.log",
+    threads: 1
+    wrapper:
+        "master/bio/frogs/affiliation_postprocess"

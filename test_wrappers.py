@@ -2650,6 +2650,20 @@ def test_frogs_affiliation_stats(run):
     )
 
 
+def test_frogs_affiliation_postprocess(run):
+    run(
+        "bio/frogs/affiliation_postprocess",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/affiliation_postprocess/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 def test_frogs_cluster_filters(run):
     run(
         "bio/frogs/cluster_filters",

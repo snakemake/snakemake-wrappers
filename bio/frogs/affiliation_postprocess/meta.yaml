@@ -1,0 +1,20 @@
+name: frogs_affiliation_postprocess
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  Refine affiliations, to manage amplicon included in other sequence, and to 
+  deal with surnumerary ASV using FROGS ``affiliation_postprocess.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+input:
+  - biom: Abundance table with affiliations metadata from the affiliation_ASV program
+  - fasta: ASV seed sequence file
+  - reference: Amplicon reference file, to resolve inclusive amplicon affiliations
+output:
+  - biom: BIOM file whith refind affiliation annotations
+  - compo: TSV file within aggregated ASV composition
+  - fasta: Updated ASV FASTA file
+params:
+  - identity: Min percentage identity to agggregate ASV (99.0 by default)
+  - coverage: Min percentage coverage to agggregate ASV (99.0 by default)
+  - taxon_ignored: Taxon list to ignore when ASVs agggregation
