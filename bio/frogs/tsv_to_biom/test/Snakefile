@@ -1,0 +1,9 @@
+rule tsv_to_biom:
+    input:
+        tsv="results/frogs/biom_to_tsv/{project}_abundance.tsv",  # required
+    output:
+        biom="results/frogs/tsv_to_biom/{project}_abundance.biom",
+    log:
+        "logs/frogs/tsv_to_biom/{project}.log",
+    wrapper:
+        "master/bio/frogs/tsv_to_biom"

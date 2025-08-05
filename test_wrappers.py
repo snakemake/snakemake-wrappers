@@ -2806,6 +2806,20 @@ def test_frogs_tree(run):
     )
 
 
+def test_frogs_tsv_to_biom(run):
+    run(
+        "bio/frogs/tsv_to_biom",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/tsv_to_biom/test_dataset_abundance.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 @pytest.mark.skip(reason="needs valid token since all datasets are controled")
 def test_gdc_api_bam_slicing(run):
     def check_log(log):

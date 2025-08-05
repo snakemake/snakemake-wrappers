@@ -1,0 +1,18 @@
+name: frogs_tsv_to_biom
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  Converts a TSV file in BIOM file using the FROGS ``tsv_to_biom.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+input:
+  - tsv: This input TSV file contain the abundance and metadata
+  - multiaffi: >
+      Optional, This input TSV file will contain information about multiple
+      alignements. Use this option only if your affiliation has been produced by
+      FROGS.
+output:
+  - biom: The output BIOM abundance file
+  - fasta: >
+      Optional, the output FASTA sequences file. If sequences exist in your input
+      TSV with tag ``seed_sequence``.
