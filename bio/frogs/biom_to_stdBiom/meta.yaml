@@ -1,0 +1,15 @@
+name: frogs_biom_to_stdBiom
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  The detailed FROGS blast affiliations can trigger problem with tools like
+  Qiime. This script extracts the problematic metadata in a second file and
+  writes a BIOM usable in every tool using BIOM using the FROGS 
+  ``biom_to_stdBiom.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+input:
+  - biom: The abundance BIOM file
+output:
+  - biom: The fully compatible abundance BIOM file
+  - metadata: The TSV table blast affiliations informations

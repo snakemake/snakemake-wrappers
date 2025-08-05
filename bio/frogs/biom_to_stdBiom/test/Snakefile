@@ -1,0 +1,10 @@
+rule biom_to_stdBiom:
+    input:
+        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required
+    output:
+        biom="results/frogs/biom_to_stdBiom/{project}_std.biom",
+        metadata="results/frogs/biom_to_stdBiom/{project}_blast_informations.tsv",
+    log:
+        "logs/frogs/biom_to_stdBiom/{project}.log",
+    wrapper:
+        "master/bio/frogs/biom_to_stdBiom"
