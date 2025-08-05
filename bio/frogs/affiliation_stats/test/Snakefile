@@ -1,0 +1,10 @@
+rule affiliation_stats:
+    input:
+        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required
+    output:
+        html="results/frogs/affiliation_stats/{project}.html",  # HTML report
+    log:
+        "logs/frogs/affiliation_stats/{project}.log",
+    threads: 1
+    wrapper:
+        "master/bio/frogs/affiliation_stats"
