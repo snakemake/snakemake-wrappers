@@ -1,0 +1,21 @@
+name: frogs_normalisation
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  PNormalisation in BIOM by random sampling using the FROGS ``normalisation.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+input:
+  - biom: The input BIOM file
+  - fasta: The input FASTA file
+output:
+  - biom: Normalised abundances BIOM file
+  - fasta: Normalised sequences FASTA file
+  - html: The HTML file containing the graphs
+params:
+  - num_reads: >
+      Number of sampled sequences by sample.
+  - sampling_by_min: >
+      Sampling by the number of sequences of the smallest sample. (False by default)
+  - delete_samples: >
+      Delete samples that have a number of sequences below the selected filter. (False by default)

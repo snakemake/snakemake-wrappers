@@ -2764,6 +2764,20 @@ def test_frogs_itsx(run):
     )
 
 
+def test_frogs_normalisation(run):
+    run(
+        "bio/frogs/normalisation",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/normalisation/test_dataset_normalise.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 def test_frogs_remove_chimera(run):
     run(
         "bio/frogs/remove_chimera",
