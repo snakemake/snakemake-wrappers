@@ -1,0 +1,26 @@
+name: frogs_phyloseq_import_data
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  Launch Rmardown script to import data from 3 files: biomfile, samplefile, 
+  treefile into a phyloseq object using the FROGS ``phyloseq_import_data.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+input:
+  - biom: The input abundance BIOM file
+  - metadata: >
+      The TSV table of metadata that characterizes each samplee, where each row 
+      corresponds to a sample identified by its name in the first column. Each 
+      column represents a variable, with variable names listed in the first row.
+      Sample names must match exactly those listed in the BIOM file.
+  - tree: Optional, Newick tree file from FROGS Tree
+output:
+  - rdata: Rdata file where data are store in phyloseq-class in the variable ``data``
+  - html: The HTML file containing the graphs. Must end with ``.nb.html``
+params:
+  - normalisation: >
+      To normalise data before analysis. Use this option if you didnt do it in 
+      FROGS Abundance normalisation. (False by default)
+  - ranks: >
+      The ordered taxonomic ranks levels stored in BIOM. String where each 
+      rank is separated by one space. (``Kingdom Phylum Class Order Family Genus Species`` by default)

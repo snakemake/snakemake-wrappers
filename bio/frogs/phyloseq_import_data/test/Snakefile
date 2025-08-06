@@ -1,0 +1,12 @@
+rule phyloseq_import_data:
+    input:
+        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required
+        metadata="resources/{project}.tsv",  # required
+        tree="results/frogs/tree/{project}.nwk",  # optional
+    output:
+        rdata="results/frogs/phyloseq_import_data/{project}.Rdata",  # Rdata whith phyloseq-class object
+        html="results/frogs/phyloseq_import_data/{project}.nb.html",  # HTML report
+    log:
+        "logs/frogs/phyloseq_import_data/{project}.log",
+    wrapper:
+        "master/bio/frogs/phyloseq_import_data"

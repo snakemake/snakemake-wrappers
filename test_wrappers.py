@@ -2778,6 +2778,20 @@ def test_frogs_normalisation(run):
     )
 
 
+def test_frogs_phyloseq_import_data(run):
+    run(
+        "bio/frogs/phyloseq_import_data",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/phyloseq_import_data/test_dataset.Rdata",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 def test_frogs_remove_chimera(run):
     run(
         "bio/frogs/remove_chimera",
