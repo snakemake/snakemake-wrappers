@@ -166,6 +166,11 @@ elif process == "swarm":  # clustering
         else ""
     )
     other_params += " --fastidious" if snakemake.params.get("fastidious", False) else ""
+    other_params += (
+        f" --output-compo {snakemake.output.get('compo', 'clustering_swarms_composition.tsv')}"
+        if snakemake.output.get("compo")
+        else ""
+    )
 elif process == "dada2":  # denoising
     other_params += " --process dada2"
     assert snakemake.params.get("sample_inference", "pseudo-pooling") in {
@@ -176,11 +181,6 @@ elif process == "dada2":  # denoising
     other_params += (
         f" --sample-inference {snakemake.params.get('sample_inference')}"
         if snakemake.params.get("sample_inference")
-        else ""
-    )
-    other_params += (
-        f" --output-compo {snakemake.input.get('compo', 'clustering_swarms_composition.tsv')}"
-        if snakemake.input.get("compo")
         else ""
     )
 

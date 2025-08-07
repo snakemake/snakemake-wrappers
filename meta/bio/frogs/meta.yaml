@@ -1,0 +1,19 @@
+name: FROGS-pipeline
+description: >
+  The `FROGS` pipeline analyses large sets of DNA amplicons sequences accurately and rapidly, essential for microbe community studies.
+  FROGS produces an ASVs count matrix from high depth sequencing amplicon data.
+  `FROGS` produces an ASVs count matrix from high depth sequencing amplicon data.
+  For more details, see the `official website <https://frogs.toulouse.inrae.fr/>`_ and the `GitHub repository <https://github.com/geraldinepascal/FROGS>`_.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+notes: >-
+  For this example, we use following configfile.
+
+    - ``input_archive_url: https://raw.githubusercontent.com/geraldinepascal/FROGS/v5.0.2/test/data/test_dataset.tar.gz`` (remove ``storage.http`` if you use local files)
+    - ``denoising_process: swarm``
+    - ``denoising_five_prim: GGCGVACGGGTGAGTAA``
+    - ``denoising_three_prim: GTGCCAGCNGCNGCGG``
+    - ``min_abundance: 0.00005``
+    - ``tax_db: resources/ITS1.rdp.fasta``
+    - ``sampling_by_min: True``

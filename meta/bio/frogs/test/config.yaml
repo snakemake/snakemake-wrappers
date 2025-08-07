@@ -1,0 +1,8 @@
+input_archive_url: https://raw.githubusercontent.com/geraldinepascal/FROGS/v5.0.2/test/data/test_dataset.tar.gz # remove `storage.http` if you use local files
+denoising_process: swarm
+denoising_five_prim: GGCGVACGGGTGAGTAA
+denoising_three_prim: GTGCCAGCNGCNGCGG
+min_abundance: 0.00005
+tax_db: resources/ITS1.rdp.fasta
+sampling_by_min: True
+

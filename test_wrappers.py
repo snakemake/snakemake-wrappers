@@ -2764,6 +2764,28 @@ def test_frogs_itsx(run):
     )
 
 
+def test_frogs_meta(run):
+    run(
+        "meta/bio/frogs/",
+        [
+            "snakemake",
+            "--cores",
+            "2",
+            "results/frogs/phylo_import.Rdata",
+            "--use-conda",
+            "-F",
+            "--config",
+            "input_archive_url=https://raw.githubusercontent.com/geraldinepascal/FROGS/v5.0.2/test/data/test_dataset.tar.gz",
+            "denoising_process=swarm",
+            "denoising_five_prim=GGCGVACGGGTGAGTAA",
+            "denoising_three_prim=GTGCCAGCNGCNGCGG",
+            "min_abundance=0.00005",
+            "tax_db=resources/ITS1.rdp.fasta",
+            "sampling_by_min=True",
+        ],
+    )
+
+
 def test_frogs_normalisation(run):
     run(
         "bio/frogs/normalisation",

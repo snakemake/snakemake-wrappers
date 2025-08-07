@@ -43,7 +43,7 @@ params:
   - already_contiged: >
       If illumina reads are already contiged, set to ``True`` (``False`` by
       default)
-  - >
-    optional arguments for ``denoising.py``, please provide them as python
-    ``key=value`` pairs
-  - extra: Extra parameters to pass to the command line
+  - extra: >
+      Extra parameters to pass to the command line. You can also add some other
+      optional arguments for ``denoising.py``, please provide them as python 
+      ``key=value`` pairs
