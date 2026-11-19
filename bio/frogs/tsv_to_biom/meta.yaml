@@ -1,4 +1,5 @@
 name: frogs_tsv_to_biom
+url: https://frogs.toulouse.inrae.fr/
 description: >
   `FROGS <https://frogs.toulouse.inrae.fr/>`_
   Converts a TSV file in BIOM file using the FROGS ``tsv_to_biom.py`` function.

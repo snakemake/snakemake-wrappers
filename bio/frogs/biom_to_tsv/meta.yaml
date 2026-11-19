@@ -1,4 +1,5 @@
 name: frogs_biom_to_tsv
+url: https://frogs.toulouse.inrae.fr/
 description: >
   `FROGS <https://frogs.toulouse.inrae.fr/>`_
   Converts a BIOM file in TSV file using the FROGS ``biom_to_tsv.py`` function.
@@ -10,4 +11,6 @@ input:
   - fasta: Optional, the sequences FASTA file. If you use this option the sequences will be add in TSV.
 output:
   - tsv: The table output TSV file with the abundance and metadata
-  - multiaffi: The table output TSV file with information about multiple alignements
+  - multiaffi: The table output TSV file with information about multiple alignements. Use this option only if your affiliation has been produced by FROGS.
+params:
+  - header: Print header only. (False by default)

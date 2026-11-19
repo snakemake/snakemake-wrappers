@@ -1,5 +1,5 @@
 wrappers:
-  - bio/frogs/denoising
+  - bio/frogs/reads_processing
   - bio/frogs/remove_chimera
   - bio/frogs/cluster_filters
   - bio/frogs/itsx
@@ -8,8 +8,8 @@ wrappers:
   - bio/frogs/affiliation_postprocess
   - bio/frogs/normalisation
   - bio/frogs/tree
-  - bio/frogs/cluster_stats
-  - bio/frogs/affiliation_stats
+  - bio/frogs/cluster_asv_report
+  - bio/frogs/affiliation_report
   - bio/frogs/biom_to_tsv
   - bio/frogs/biom_to_stdBiom
   - bio/frogs/tsv_to_biom

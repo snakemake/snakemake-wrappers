@@ -1,4 +1,5 @@
 name: frogs_tree
+url: https://frogs.toulouse.inrae.fr/
 description: >
   `FROGS <https://frogs.toulouse.inrae.fr/>`_
   Phylogenetic tree reconstructed from FASTA file using the FROGS ``tree.py`` function.
@@ -8,7 +9,7 @@ authors:
 input:
   - biom: The input BIOM file
   - fasta: >
-    The input FASTA file. Warning: FROGS Tree is only working on less than 10000 sequences!
+      The input FASTA file. Warning: FROGS Tree is only working on less than 10000 sequences!
 output:
   - tree: The Newick tree file
   - html: The HTML file containing the graphs

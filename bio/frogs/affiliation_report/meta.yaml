@@ -1,0 +1,48 @@
+name: frogs_affiliation_report
+url: https://frogs.toulouse.inrae.fr/
+description: >
+      `FROGS <https://frogs.toulouse.inrae.fr/>`_
+      Produces several metrics describing ASVs based on their taxonomies and the quality of the affiliations from a BIOM file using the FROGS ``affiliation_report.py`` function.
+authors:
+      - Cédric Midoux
+      - Olivier Rué
+input:
+      - biom: The input BIOM file
+output:
+      - html: The HTML file containing the graphs
+params:
+      - taxonomic_ranks: >
+              The ordered ranks levels used in the metadata taxonomy
+              (``Domain Phylum Class Order Family Genus Species`` by default).
+      - rarefaction_ranks: >
+              The ranks that will be evaluated in rarefaction. (``Genus`` by default)
+      - taxonomy_tag: >
+              The metadata tag used in BIOM file to store the taxonomy. Use this
+              parameter if the taxonomic affiliation has been processed by a software
+              that adds only one affiliation or if you does not have a metadata with
+              the consensus taxonomy. Either ``params.taxonomy_tag`` or
+              ``params.tax_consensus_tag`` must be set. Not allowed with
+              ``params.tax_consensus_tag``. (None by default)
+      - tax_consensus_tag: >
+              The metadata tag used in BIOM file to store the consensus taxonomy. This
+              parameter is used instead of ``params.taxonomy_tag`` when you have several
+              affiliations for each ASV. Either ``params.taxonomy_tag`` or
+              ``params.tax_consensus_tag`` must be set. Must be used jointly with
+              ``params.multiple_tag``. Not allowed with ``params.taxonomy_tag``.
+              (``blast_taxonomy`` in example). (None by default)
+      - multiple_tag: >
+              The metadata tag used in BIOM file to store the list of possible
+              taxonomies. Use this parameter if the taxonomic affiliation has been
+              processed by a software that adds several affiliation in the BIOM file
+              (same score ambiguity in example). Must be used jointly with
+              ``params.tax_consensus_tag``. (None by default)
+      - bootstrap_tag: >
+              The metadata tag used in BIOM file to store the taxonomy bootstraps.
+              (None by default)
+      - identity_tag: >
+              The metadata tag used in BIOM file to store the alignment identity.
+              Must be set together with ``params.coverage_tag``. (None by default)
+      - coverage_tag: >
+              The metadata tag used in BIOM file to store the alignment observation
+              coverage. Must be set together with ``params.identity_tag``.
+              (None by default)

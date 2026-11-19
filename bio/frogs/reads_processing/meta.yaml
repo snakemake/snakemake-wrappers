@@ -1,0 +1,65 @@
+name: frogs_reads_processing
+url: https://frogs.toulouse.inrae.fr/
+description: >
+        `FROGS <https://frogs.toulouse.inrae.fr/>`_
+        Pre-process reads and denoise or cluster them using FROGS
+        ``reads_processing.py`` function. ``sequencers`` parameter is mandatory
+        (`{illumina,longreads,454}`).
+authors:
+        - Cédric Midoux
+        - Olivier Rué
+input:
+        - archive: >
+                  The tar file containing R1 file and R2 file for each sample (can be
+                      replace by R1 (and R2) input)
+        - R1: List of R1 files (can be replace by archive input)
+        - R2: List of R2 files (can be replace by archive input)
+output:
+        - biom: containing the abundance by sample for each cluster or ASV
+        - fasta: containing the sequence for each cluster or ASV
+        - html: containing the reads processing report
+        - compo: >
+                  containing the composition of each cluster (optional, only if ``params.process="swarm"``)
+params:
+        - sequencers: >
+                  Sequencer type, one of ``illumina``, ``longreads``, ``454`` (mandatory)
+        - sample_names: >
+                  For R1 (and R2) input files, provide one sample name per input file
+                  (single-end or paired-end), following the same order as the input files.
+                  If not provided, the sample name defaults to the file name without its extension.
+        - five_prim_primer: Five prime primer sequence (can be empty)
+        - three_prim_primer: Three prime primer sequence (can be empty)
+        - process: >
+                  Choose between performing only dereplication (``preprocess-only``) and
+                  using ``swarm`` or ``dada2`` to build ASVs (``swarm`` by default).
+                  ``dada2`` is only valid for ``illumina`` and ``longreads``.
+        - pre_clustering: >
+                  For the ``swarm`` process, denoise data by clustering reads with
+                  distance=1 before performing the real clustering. Mutually exclusive
+                  with ``params.fastidious``. (``False`` by default)
+        - fastidious: >
+                  For the ``swarm`` process, use the fastidious option of swarm to
+                  refine clusters. Mutually exclusive with ``params.pre_clustering``.
+                  (``False`` by default)
+        - distance: >
+                  For the ``swarm`` process, maximum distance between sequences in each
+                  aggregation step. (``1`` by default)
+        - sample_inference: >
+                  For the ``dada2`` process, one of ``pseudo-pooling``, ``independent``,
+                  or ``pooling``. (``pseudo-pooling`` by default)
+        - R1_size: >
+                  Size of R1 reads (mandatory for ``illumina`` paired-end reads not
+                  already contiged)
+        - R2_size: >
+                  Size of R2 reads (mandatory for ``illumina`` paired-end reads not
+                  already contiged)
+        - merge_software: >
+                  Software used to merge ``illumina`` paired-end reads, one of
+                  ``vsearch``, ``flash``, ``pear`` (``vsearch`` by default)
+        - already_contiged: >
+                  If ``illumina`` reads are already contiged, set to ``True``
+                  (``False`` by default). Only valid for the ``illumina`` sequencer.
+        - extra: >
+                  Extra parameters to pass to the command line. You can also add some other
+                  optional arguments for ``reads_processing.py``, please provide them as python
+                  ``key=value`` pairs

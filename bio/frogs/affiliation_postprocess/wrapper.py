@@ -1,5 +1,5 @@
 __author__ = "Cédric Midoux"
-__copyright__ = "Copyright 2025, Migale Bioinformatics Platform, INRAE"
+__copyright__ = "Copyright 2026, Migale Bioinformatics Platform, INRAE"
 __email__ = "cedric.midoux@inrae.fr"
 __license__ = "MIT"
 
@@ -28,21 +28,21 @@ identity = snakemake.params.get("identity", None)
 if identity:
     assert (
         isinstance(identity, (int, float)) and 0 <= identity <= 100
-    ), f"[frogs/affiliation_filters] 'params.identity' {identity}, must be a number between 0 and 100"
+    ), f"[frogs/affiliation_postprocess] 'params.identity' {identity}, must be a percentage between 0 and 100"
     params += f" --identity {identity}"
 
 coverage = snakemake.params.get("coverage", None)
 if coverage:
     assert (
         isinstance(coverage, (int, float)) and 0 <= coverage <= 100
-    ), f"[frogs/affiliation_filters] 'params.coverage' {coverage}, must be a number between 0 and 100"
+    ), f"[frogs/affiliation_postprocess] 'params.coverage' {coverage}, must be a percentage between 0 and 100"
     params += f" --coverage {coverage}"
 
 taxon_ignored = snakemake.params.get("taxon_ignored", None)
 if taxon_ignored:
     assert isinstance(
         taxon_ignored, str
-    ), f"[frogs/affiliation_filters] 'params.taxon_ignored' {taxon_ignored}, must be a string space-separated taxon list"
+    ), f"[frogs/affiliation_postprocess] 'params.taxon_ignored' {taxon_ignored}, must be a string space-separated taxon list"
     params += f" --taxon-ignored {taxon_ignored}"
 
 # final command

@@ -6,9 +6,9 @@ rule normalisation:
         biom="results/frogs/normalisation/{project}_normalise.biom",  # Normalised abundances 
         fasta="results/frogs/normalisation/{project}_normalise.fasta",  # Normalised sequences
         html="results/frogs/normalisation/{project}.html",  # HTML report
-    params:
-        sampling_by_min=True,
     log:
         "logs/frogs/normalisation/{project}.log",
+    params:
+        sampling_by_min=True,
     wrapper:
         "master/bio/frogs/normalisation"

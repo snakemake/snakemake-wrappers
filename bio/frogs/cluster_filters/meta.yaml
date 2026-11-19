@@ -1,37 +1,33 @@
 name: frogs_cluster_filters
+url: https://frogs.toulouse.inrae.fr/
 description: >
-  `FROGS <https://frogs.toulouse.inrae.fr/>`_
-  Filters an abundance file using FROGS ``cluster_filters.py`` function.
+      `FROGS <https://frogs.toulouse.inrae.fr/>`_
+      Filters an abundance file using FROGS ``cluster_filters.py`` function.
 authors:
-  - Cédric Midoux
-  - Olivier Rué
+      - Cédric Midoux
+      - Olivier Rué
 input:
-  - biom: The input BIOM file
-  - fasta: The input FASTA file
-  - contaminant: >
-      Use this databank to filter sequence before affiliation (optional,
-      FASTA format)
-  - replicate: >
-      Replicate file must be specified if ``params.min-replicate-presence``
-      is set. First column of the file must indicate the sample name, and
-      the second column the group name of this replicate. Example:
-      ``TEM1_L0001_R Temoin``
+      - biom: The input BIOM file
+      - fasta: The input FASTA file
+      - contaminant: >
+              Use this databank to filter sequence before affiliation. (optional,
+              FASTA format)
+      - replicate: >
+              Replicate file must be specified if ``params.min-replicate-presence``
+              is set. First column indicates the sample name, and the second column
+              the group name.
 output:
-  - biom: The filtered BIOM file output
-  - fasta: The filtered FASTA file output
-  - html: The HTML file containing the graphs
-  - excluded: >
-      The TSV file that summarizes all the clusters discarded (optional,
-      default: ``cluster_filters_excluded.tsv``)
+      - biom: The filtered BIOM file output
+      - fasta: The filtered FASTA file output
+      - html: The HTML file containing the graphs
+      - excluded: >
+              The TSV file that summarizes all the discarded clusters (optional)
 params:
-  - nb_biggest_clusters: >
-      Number of most abundant clusters you want to keep
-  - min_sample_presence: >
-      Keep cluster present in at least this number of samples
-  - min_replicate_presence: >
-      Keep cluster present in at least this proportion of replicates in at
-      least one group (please indicate a proportion between 0 and 1).
-      Replicates must be defined with ``input.replicate``
-  - min_abundance: >
-      Minimum percentage/number of sequences, comparing to the total number of
-      sequences, of a cluster (between 0 and 1 if percentage desired)
+      - nb_biggest_clusters: >
+              Number of most abundant clusters you want to keep, after all others filters applied.
+      - min_sample_presence: >
+              Keep cluster present in at least this number of samples.
+      - min_replicate_presence: >
+              Keep cluster present in at least this proportion of replicates in at least one group (please indicate a proportion between 0 and 1). Replicates must be defined with ``input.replicate``.
+      - min_abundance: >
+              Minimum percentage/number of sequences, comparing to the total number of sequences, of a cluster (between 0 and 1 if percentage desired).

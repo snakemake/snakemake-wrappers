@@ -1,5 +1,5 @@
 __author__ = "Cédric Midoux"
-__copyright__ = "Copyright 2025, Migale Bioinformatics Platform, INRAE"
+__copyright__ = "Copyright 2026, Migale Bioinformatics Platform, INRAE"
 __email__ = "cedric.midoux@inrae.fr"
 __license__ = "MIT"
 
@@ -45,11 +45,11 @@ if min_replicate_presence or input_replicate:
     assert (
         isinstance(min_replicate_presence, float) and 0 < min_replicate_presence <= 1
     ), f"[frogs/cluster_filters] Invalid 'params.min_replicate_presence' {min_replicate_presence}, must be a float between 0 and 1."
-    params_filter += f"--replicate_file {input_replicate} --min-replicate-presence {min_replicate_presence}"
+    params_filter += f" --replicate-tsv {input_replicate} --min-replicate-presence {min_replicate_presence}"
 if min_abundance:
     assert (
-        isinstance(min_abundance, float) and 0 < min_abundance <= 1
-    ), f"[frogs/cluster_filters] Invalid 'params.min_abundance' {min_abundance}, must be a float between 0 and 1."
+        (isinstance(min_abundance, float) and 0 < min_abundance <= 1) or (isinstance(min_abundance, int) and 1 < min_abundance)
+    ), f"[frogs/cluster_filters] Invalid 'params.min_abundance' {min_abundance}, must be a float between 0 and 1 or a positive integer."
     params_filter += f" --min-abundance {min_abundance}"
 
 # final command

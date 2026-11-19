@@ -7,11 +7,11 @@ rule cluster_filters:
         biom="results/frogs/cluster_filters/{project}.biom",  # output biom without chimera
         excluded="results/frogs/cluster_filters/{project}_excluded.tsv",  # optional, summary of excluded clusters
         html="results/frogs/cluster_filters/{project}.html",  # HTML report
-    params:
-        min_sample_presence=1,  # keep clusters present in at least this number of samples
-        min_abundance=0.00005,  # FROGS guidelines suggest 0.005% of overall abundance
     log:
         "logs/frogs/cluster_filters/{project}.log",
     threads: 2
+    params:
+        min_sample_presence=1,  # keep clusters present in at least this number of samples
+        min_abundance=0.00005,  # FROGS guidelines suggest 0.005% of overall abundance
     wrapper:
         "master/bio/frogs/cluster_filters"

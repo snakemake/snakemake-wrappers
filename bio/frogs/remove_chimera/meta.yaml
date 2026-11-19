@@ -1,4 +1,5 @@
 name: frogs_remove_chimera
+url: https://frogs.toulouse.inrae.fr/
 description: >
   `FROGS <https://frogs.toulouse.inrae.fr/>`_
   Removes PCR chimera using FROGS ``remove_chimera.py`` function.
@@ -12,3 +13,5 @@ output:
   - fasta: Sequences file without chimera (FASTA)
   - biom: Abundance file without chimera (BIOM)
   - html: The HTML file containing the graphs (HTML)
+params:
+  - long_reads: If original sequences were long reads, use ``chimera_denovo`` algorithm to detect chimera, else, i.e for short reads, use ``uchime_denovo``. (boolean, optional, default false)

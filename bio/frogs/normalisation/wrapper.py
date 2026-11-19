@@ -1,5 +1,5 @@
 __author__ = "Cédric Midoux"
-__copyright__ = "Copyright 2025, Migale Bioinformatics Platform, INRAE"
+__copyright__ = "Copyright 2026, Migale Bioinformatics Platform, INRAE"
 __email__ = "cedric.midoux@inrae.fr"
 __license__ = "MIT"
 
@@ -23,10 +23,10 @@ params = ""
 
 num_reads = snakemake.params.get("num_reads", None)
 if num_reads:
-    assert isinstance(
-        num_reads, int
+    assert (
+        isinstance(num_reads, int) and 0 < num_reads
     ), f"[frogs/normalisation] Invalid 'params.num_reads' {num_reads}, must be a positive integer."
-    params += f" --num-reads {taxonomy_ranks}"
+    params += f" --num-reads {num_reads}"
 
 sampling_by_min = snakemake.params.get("sampling_by_min", False)
 if sampling_by_min:

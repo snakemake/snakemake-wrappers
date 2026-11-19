@@ -1,7 +1,8 @@
-name: frogs_cluster_stats
+name: frogs_cluster_asv_report
+url: https://frogs.toulouse.inrae.fr/
 description: >
   `FROGS <https://frogs.toulouse.inrae.fr/>`_
-  Process several metrics on abundance from a BIOM file using the FROGS ``cluster_stats.py`` function.
+  Process several metrics on abundance from a BIOM file using the FROGS ``cluster_asv_report.py`` function.
 authors:
   - Cédric Midoux
   - Olivier Rué
@@ -11,7 +12,7 @@ output:
   - html: The HTML file containing the graphs
 params:
   - hierarchical_clustering: >
-      Perform hierarchical classification on observations (False by default).
+      Perform a hierarchical classification on observations (False by default).
   - distance_method: >
       Distance method for classification (see
       http://docs.scipy.org/doc/scipy-0.14.0/reference/generated/generated/scipy.spatial.distance.pdist.html#scipy.spatial.distance.pdist).

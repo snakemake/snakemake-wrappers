@@ -2,15 +2,16 @@ rule denoising_archive:
     input:
         archive="{archive}.tar.gz",  # required, can be replaced by R1 and R2 inputs
     output:
-        biom="results/frogs/denoising/archive/{process}/{archive}.biom",
-        fasta="results/frogs/denoising/archive/{process}/{archive}.fasta",
-        html="results/frogs/denoising/archive/{process}/{archive}.html",  # optional
+        biom="results/frogs/reads_processing/archive/{process}/{archive}.biom",
+        fasta="results/frogs/reads_processing/archive/{process}/{archive}.fasta",
+        html="results/frogs/reads_processing/archive/{process}/{archive}.html",  # optional
     log:
-        "logs/frogs/denoising/archive/{process}/{archive}.log",
+        "logs/frogs/reads_processing/archive/{process}/{archive}.log",
+    threads: 2
     params:
         sequencers="illumina",  # required, one of "illumina", "longreads", "454"
         process=lambda wildcards: f"{wildcards.process}",  # optional, default is "swarm"
-        denoising=lambda wildcards: True if wildcards.process == "swarm" else False,
+        pre_clustering=lambda wildcards: True if wildcards.process == "swarm" else False,
         five_prim_primer="GGCGVACGGGTGAGTAA",  # can be empty
         three_prim_primer="GTGCCAGCNGCNGCGG",  # can be empty
         R1_size=267,  # required with illumina paired-end reads
@@ -19,9 +20,8 @@ rule denoising_archive:
         max_amplicon_size=490,  # required
         merge_software="vsearch",  # optional, default is "vsearch"
         mismatch_rate=0.15,  # optional, default is 0.10
-    threads: 2
     wrapper:
-        "master/bio/frogs/denoising"
+        "master/bio/frogs/reads_processing"
 
 
 rule denoising_R1R2:
@@ -29,15 +29,16 @@ rule denoising_R1R2:
         R1=expand("{{folder}}/{s}_subsample_R1.fastq.gz", s=["01", "02", "03"]),
         R2=expand("{{folder}}/{s}_subsample_R2.fastq.gz", s=["01", "02", "03"]),
     output:
-        biom="results/frogs/denoising/R1R2/{process}/{folder}.biom",
-        fasta="results/frogs/denoising/R1R2/{process}/{folder}.fasta",
-        html="results/frogs/denoising/R1R2/{process}/{folder}.html",  # optional
+        biom="results/frogs/reads_processing/R1R2/{process}/{folder}.biom",
+        fasta="results/frogs/reads_processing/R1R2/{process}/{folder}.fasta",
+        html="results/frogs/reads_processing/R1R2/{process}/{folder}.html",  # optional
     log:
-        "logs/frogs/denoising/R1R2/{process}/{folder}.log",
+        "logs/frogs/reads_processing/R1R2/{process}/{folder}.log",
+    threads: 2
     params:
         sequencers="illumina",  # required, one of "illumina", "longreads", "454"
         process=lambda wildcards: f"{wildcards.process}",  # optional, default is "swarm"
-        denoising=lambda wildcards: True if wildcards.process == "swarm" else False,
+        pre_clustering=lambda wildcards: True if wildcards.process == "swarm" else False,
         five_prim_primer="GGCGVACGGGTGAGTAA",  # can be empty
         three_prim_primer="GTGCCAGCNGCNGCGG",  # can be empty
         R1_size=267,  # required with illumina paired-end reads
@@ -46,6 +47,5 @@ rule denoising_R1R2:
         max_amplicon_size=490,  # required
         merge_software="vsearch",  # optional, default is "vsearch"
         mismatch_rate=0.15,  # optional, default is 0.10
-    threads: 2
     wrapper:
-        "master/bio/frogs/denoising"
+        "master/bio/frogs/reads_processing"

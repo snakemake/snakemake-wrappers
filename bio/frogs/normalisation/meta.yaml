@@ -1,7 +1,8 @@
 name: frogs_normalisation
+url: https://frogs.toulouse.inrae.fr/
 description: >
   `FROGS <https://frogs.toulouse.inrae.fr/>`_
-  PNormalisation in BIOM by random sampling using the FROGS ``normalisation.py`` function.
+  Normalisation in BIOM by random sampling using the FROGS ``normalisation.py`` function.
 authors:
   - Cédric Midoux
   - Olivier Rué

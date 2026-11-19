@@ -1,0 +1,10 @@
+rule cluster_asv_report:
+    input:
+        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required
+    output:
+        html="results/frogs/cluster_asv_report/{project}.html",  # HTML report
+    log:
+        "logs/frogs/cluster_asv_report/{project}.log",
+    threads: 1
+    wrapper:
+        "master/bio/frogs/cluster_asv_report"

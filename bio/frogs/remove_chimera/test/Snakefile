@@ -1,7 +1,7 @@
 rule remove_chimera:
     input:
-        fasta="results/frogs/denoising/{project}.fasta",  # required, come from denoising step
-        biom="results/frogs/denoising/{project}.biom",  # required, come from denoising step
+        fasta="results/frogs/reads_processing/{project}.fasta",  # required, come from reads_processing step
+        biom="results/frogs/reads_processing/{project}.biom",  # required, come from reads_processing step
     output:
         fasta="results/frogs/remove_chimera/{project}.fasta",  # output fasta without chimera
         biom="results/frogs/remove_chimera/{project}.biom",  # output biom without chimera
@@ -9,5 +9,7 @@ rule remove_chimera:
     log:
         "logs/frogs/remove_chimera/{project}.log",
     threads: 2
+    params:
+        long_reads=False,
     wrapper:
         "master/bio/frogs/remove_chimera"

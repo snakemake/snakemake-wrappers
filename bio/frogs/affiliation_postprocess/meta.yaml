@@ -1,8 +1,10 @@
 name: frogs_affiliation_postprocess
+url: https://frogs.toulouse.inrae.fr/
 description: >
   `FROGS <https://frogs.toulouse.inrae.fr/>`_
   Refine affiliations, to manage amplicon included in other sequence, and to 
-  deal with surnumerary ASV using FROGS ``affiliation_postprocess.py`` function.
+  deal with surnumerary ASV (ASV with same affiliations) using FROGS
+  ``affiliation_postprocess.py`` function.
 authors:
   - Cédric Midoux
   - Olivier Rué

@@ -1,4 +1,5 @@
 name: frogs_biom_to_stdBiom
+url: https://frogs.toulouse.inrae.fr/
 description: >
   `FROGS <https://frogs.toulouse.inrae.fr/>`_
   The detailed FROGS blast affiliations can trigger problem with tools like

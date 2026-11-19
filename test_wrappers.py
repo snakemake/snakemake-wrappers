@@ -2650,14 +2650,14 @@ def test_frogs_affiliation_filters(run):
     )
 
 
-def test_frogs_affiliation_stats(run):
+def test_frogs_affiliation_report(run):
     run(
-        "bio/frogs/affiliation_stats",
+        "bio/frogs/affiliation_report",
         [
             "snakemake",
             "--cores",
             "1",
-            "results/frogs/affiliation_stats/test_dataset.html",
+            "results/frogs/affiliation_report/test_dataset.html",
             "--use-conda",
             "-F",
         ],
@@ -2720,30 +2720,30 @@ def test_frogs_cluster_filters(run):
     )
 
 
-def test_frogs_cluster_stats(run):
+def test_frogs_cluster_asv_report(run):
     run(
-        "bio/frogs/cluster_stats",
+        "bio/frogs/cluster_asv_report",
         [
             "snakemake",
             "--cores",
             "1",
-            "results/frogs/cluster_stats/test_dataset.html",
+            "results/frogs/cluster_asv_report/test_dataset.html",
             "--use-conda",
             "-F",
         ],
     )
 
 
-def test_frogs_denoising(run):
+def test_frogs_reads_processing(run):
     for source in ["archive", "R1R2"]:
         for process in ["swarm"]:  # ["swarm", "dada2"]:
             run(
-                "bio/frogs/denoising",
+                "bio/frogs/reads_processing",
                 [
                     "snakemake",
                     "--cores",
                     "1",
-                    f"results/frogs/denoising/{source}/{process}/test_dataset.biom",
+                    f"results/frogs/reads_processing/{source}/{process}/test_dataset.biom",
                     "--use-conda",
                     "-F",
                 ],
@@ -2775,7 +2775,7 @@ def test_frogs_meta(run):
             "--use-conda",
             "-F",
             "--config",
-            "input_archive_url=https://raw.githubusercontent.com/geraldinepascal/FROGS/v5.0.2/test/data/test_dataset.tar.gz",
+            "input_archive_url=https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data/test_dataset.tar.gz",
             "denoising_process=swarm",
             "denoising_five_prim=GGCGVACGGGTGAGTAA",
             "denoising_three_prim=GTGCCAGCNGCNGCGG",

@@ -1,5 +1,5 @@
 __author__ = "Cédric Midoux"
-__copyright__ = "Copyright 2025, Migale Bioinformatics Platform, INRAE"
+__copyright__ = "Copyright 2026, Migale Bioinformatics Platform, INRAE"
 __email__ = "cedric.midoux@inrae.fr"
 __license__ = "MIT"
 

@@ -1,12 +1,11 @@
 __author__ = "Cédric Midoux"
-__copyright__ = "Copyright 2025, Migale Bioinformatics Platform, INRAE"
+__copyright__ = "Copyright 2026, Migale Bioinformatics Platform, INRAE"
 __email__ = "cedric.midoux@inrae.fr"
 __license__ = "MIT"
 
 import sys
 import os
 from snakemake.shell import shell
-from Bio import SeqIO
 
 ## Input
 input_biom = snakemake.input.get("biom", None)
@@ -16,7 +15,7 @@ assert input_biom, "[frogs/phyloseq_import_data] You must provide 'input.biom'."
 assert input_metadata, "[frogs/phyloseq_import_data] You must provide 'input.metadata'."
 
 ## Output
-output_rdata = snakemake.output.get("rdata", "asv_data.Rdata")
+output_rdata = snakemake.output.get("rdata", "phyloseq_asv.Rdata")
 output_html = snakemake.output.get("html", "phyloseq_import_summary.html")
 
 ## Parameters
@@ -37,8 +36,8 @@ if ranks:
     params += f" --ranks {ranks}"
 
 # final command
-cmd = "phyloseq_import_data.py --biomfile {input_biom} --samplefile {input_metadata} --rdata {output_rdata} --html {output_html} --log-file {snakemake.log[0]}"
+cmd = "phyloseq_import_data.py {params} --input-biom {input_biom} --sample-metadata-tsv {input_metadata} --output-phyloseq-rdata {output_rdata} --html {output_html} --log-file {snakemake.log[0]}"
 if input_tree:
-    cmd += " --treefile {input_tree}"
+    cmd += " --tree-nwk {input_tree}"
 
 shell(cmd)

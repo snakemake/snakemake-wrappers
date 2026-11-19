@@ -1,0 +1,13 @@
+rule affiliation_report:
+    input:
+        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required
+    output:
+        html="results/frogs/affiliation_report/{project}.html",  # HTML report
+    log:
+        "logs/frogs/affiliation_report/{project}.log",
+    threads: 1
+    params:
+        tax_consensus_tag="blast_taxonomy",  # required: either taxonomy_tag or tax_consensus_tag
+        multiple_tag="blast_affiliations",  # required jointly with tax_consensus_tag
+    wrapper:
+        "master/bio/frogs/affiliation_report"

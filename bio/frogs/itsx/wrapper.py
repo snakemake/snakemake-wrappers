@@ -1,5 +1,5 @@
 __author__ = "Cédric Midoux"
-__copyright__ = "Copyright 2025, Migale Bioinformatics Platform, INRAE"
+__copyright__ = "Copyright 2026, Migale Bioinformatics Platform, INRAE"
 __email__ = "cedric.midoux@inrae.fr"
 __license__ = "MIT"
 
@@ -42,7 +42,7 @@ if region or check_its_only:
         assert region in [
             "ITS1",
             "ITS2",
-        ], f"[frogs/itsx] 'params.region' {region}, must be ITS1' or 'ITS2'."
+        ], f"[frogs/itsx] 'params.region' {region}, must be 'ITS1' or 'ITS2'."
         params += f" --region {region}"
     elif check_its_only:
         assert isinstance(

@@ -1,5 +1,5 @@
 __author__ = "Cédric Midoux"
-__copyright__ = "Copyright 2025, Migale Bioinformatics Platform, INRAE"
+__copyright__ = "Copyright 2026, Migale Bioinformatics Platform, INRAE"
 __email__ = "cedric.midoux@inrae.fr"
 __license__ = "MIT"
 
@@ -16,7 +16,7 @@ assert input_biom, "[frogs/affiliation_filters] You must provide 'input.biom'."
 ## Output
 output_fasta = snakemake.output.get("fasta", "affiliation-filtered.fasta")
 output_biom = snakemake.output.get("biom", "affiliation-filtered.biom")
-output_html = snakemake.output.get("html", "affiliation-filtered.html")
+output_html = snakemake.output.get("html", "summary.html")
 output_impacted = snakemake.output.get("impacted", "impacted_clusters.tsv")
 output_impacted_multihit = snakemake.output.get(
     "impacted_multihit", "impacted_clusters_multihit.tsv"
@@ -83,16 +83,15 @@ if coverage_tag:
 mask = snakemake.params.get("mask", False)
 delete = snakemake.params.get("delete", False)
 
-if mask or delete:
-    assert not (
-        mask and delete
-    ), "[frogs/affiliation_filters] 'params.mask' and 'params.delete' cannot be used together."
-    if mask:
-        params_behavior = " --mask"
-    elif delete:
-        params_behavior = " --delete"
-    else:
-        params_behavior = ""
+assert not (
+    mask and delete
+), "[frogs/affiliation_filters] 'params.mask' and 'params.delete' cannot be used together."
+if mask:
+    params_behavior = " --mask"
+elif delete:
+    params_behavior = " --delete"
+else:
+    params_behavior = ""
 
 # Filters
 params_filters = ""
@@ -131,7 +130,7 @@ if min_blast_identity:
     ), f"[frogs/affiliation_filters] Invalid 'params.min_blast_identity' {min_blast_identity}, must be a number between 0 and 100."
     assert (
         0 <= min_blast_identity <= 100
-    ), f"[frogs/affiliation_filters] 'params.min_blast_identity' {min_blast_identity}, must be a number between 0 and 100"
+    ), f"[frogs/affiliation_filters] 'params.min_blast_identity' {min_blast_identity}, must be a percentage between 0 and 100"
     params_filters += f" --min-blast-identity {min_blast_identity}"
 
 min_blast_coverage = snakemake.params.get("min_blast_coverage", None)
@@ -141,14 +140,34 @@ if min_blast_coverage:
     ), f"[frogs/affiliation_filters] Invalid 'params.min_blast_coverage' {min_blast_coverage}, must be a number between 0 and 100."
     assert (
         0 <= min_blast_coverage <= 100
-    ), f"[frogs/affiliation_filters] 'params.min_blast_coverage' {min_blast_coverage}, must be a number between 0 and 100"
+    ), f"[frogs/affiliation_filters] 'params.min_blast_coverage' {min_blast_coverage}, must be a percentage between 0 and 100"
     params_filters += f" --min-blast-coverage {min_blast_coverage}"
+
+min_blast_subject_coverage = snakemake.params.get("min_blast_subject_coverage", None)
+if min_blast_subject_coverage:
+    assert isinstance(
+        min_blast_subject_coverage, (int, float)
+    ), f"[frogs/affiliation_filters] Invalid 'params.min_blast_subject_coverage' {min_blast_subject_coverage}, must be a number."
+    assert (
+        0 <= min_blast_subject_coverage <= 100
+    ), f"[frogs/affiliation_filters] 'params.min_blast_subject_coverage' {min_blast_subject_coverage}, must be a percentage between 0 and 100"
+    params_filters += f" --min-blast-subject-coverage {min_blast_subject_coverage}"
+
+max_blast_subject_coverage = snakemake.params.get("max_blast_subject_coverage", None)
+if max_blast_subject_coverage:
+    assert isinstance(
+        max_blast_subject_coverage, (int, float)
+    ), f"[frogs/affiliation_filters] Invalid 'params.max_blast_subject_coverage' {max_blast_subject_coverage}, must be a number."
+    assert (
+        0 <= max_blast_subject_coverage <= 100
+    ), f"[frogs/affiliation_filters] 'params.max_blast_subject_coverage' {max_blast_subject_coverage}, must be a percentage between 0 and 100"
+    params_filters += f" --max-blast-subject-coverage {max_blast_subject_coverage}"
 
 max_blast_evalue = snakemake.params.get("max_blast_evalue", None)
 if max_blast_evalue:
     assert isinstance(
         max_blast_evalue, (int, float)
-    ), f"[frogs/affiliation_filters] Invalid 'params.max_blast_evalue' {max_blast_evalue}, must be a number between 0 and 1."
+    ), f"[frogs/affiliation_filters] Invalid 'params.max_blast_evalue' {max_blast_evalue}, must be a number e-value 0 and 1."
     assert (
         0 <= max_blast_evalue <= 1
     ), f"[frogs/affiliation_filters] 'params.max_blast_evalue' {max_blast_evalue}, must be a number between 0 and 1"
@@ -159,6 +178,9 @@ if min_blast_length:
     assert isinstance(
         min_blast_length, (int, float)
     ), f"[frogs/affiliation_filters] Invalid 'params.min_blast_length' {min_blast_length}, must be a number."
+    assert (
+        0 <= min_blast_length
+    ), f"[frogs/affiliation_filters] 'params.min_blast_length' {min_blast_length}, must be a positive lenght"
     params_filters += f" --min-blast-length {min_blast_length}"
 
 # final command

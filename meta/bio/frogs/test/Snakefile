@@ -7,7 +7,7 @@ rule all:
         expand(
             "report/frogs/{step}.html",
             step=[
-                "denoising",
+                "reads_processing",
                 "remove_chimera",
                 "cluster_filters",
                 "itsx",
@@ -15,32 +15,35 @@ rule all:
                 "affiliation_filters",
                 "normalisation",
                 "tree",
-                "cluster_stats",
-                "affiliation_stats",
+                "cluster_asv_report",
+                "affiliation_report",
                 "phylo_import.nb",
             ],
         ),
 
 
-storage: # pip install snakemake-storage-plugin-http
+storage:  # pip install snakemake-storage-plugin-http
     provider="http",
     retrieve=True,
-    keep_local=True
+    keep_local=True,
 
 
-rule denoising:
+rule reads_processing:
     input:
         archive=storage.http(config["input_archive_url"]),  # required, can be replaced by R1 and R2 inputs
         # archive=config["input_archive"], # for a local file
     output:
-        biom="results/frogs/denoising_abundance.biom",
-        fasta="results/frogs/denoising_sequences.fasta",
+        biom="results/frogs/reads_processing_abundance.biom",
+        fasta="results/frogs/reads_processing_sequences.fasta",
         compo="results/frogs/clustering_swarms_composition.tsv",
-        html="report/frogs/denoising.html",
+        html="report/frogs/reads_processing.html",
+    log:
+        "logs/frogs/reads_processing.log",
+    threads: 2
     params:
         sequencers="illumina",  # required, one of "illumina", "longreads", "454"
         process=config["denoising_process"],
-        denoising=config["denoising_process"] == "swarm",
+        pre_clustering=config["denoising_process"] == "swarm",
         five_prim_primer=config["denoising_five_prim"],  # can be empty
         three_prim_primer=config["denoising_three_prim"],  # can be empty
         R1_size=267,  # required with illumina paired-end reads
@@ -49,17 +52,14 @@ rule denoising:
         max_amplicon_size=490,  # required
         merge_software="vsearch",  # optional, default is "vsearch"
         mismatch_rate=0.15,  # optional, default is 0.10
-    log:
-        "logs/frogs/denoising.log",
-    threads: 2
     wrapper:
-        "master/bio/frogs/denoising"
+        "master/bio/frogs/reads_processing"
 
 
 rule remove_chimera:
     input:
-        biom="results/frogs/denoising_abundance.biom",
-        fasta="results/frogs/denoising_sequences.fasta",
+        biom="results/frogs/reads_processing_abundance.biom",
+        fasta="results/frogs/reads_processing_sequences.fasta",
     output:
         biom="results/frogs/remove_chimera_abundance.biom",
         fasta="results/frogs/remove_chimera.fasta",
@@ -80,11 +80,11 @@ rule cluster_filters:
         fasta="results/frogs/cluster_filters.fasta",
         excluded="results/frogs/cluster_filters_excluded.tsv",
         html="report/frogs/cluster_filters.html",
-    params:
-        min_abundance=config["min_abundance"],  # FROGS guidelines suggest 0.005% of overall abundance
     log:
         "logs/frogs/cluster_filters.log",
     threads: 2
+    params:
+        min_abundance=config["min_abundance"],  # FROGS guidelines suggest 0.005% of overall abundance
     wrapper:
         "master/bio/frogs/cluster_filters"
 
@@ -99,11 +99,11 @@ rule itsx:
         fasta="results/frogs/itsx.fasta",
         removed_sequences="results/frogs/itsx_removed.fasta",
         html="report/frogs/itsx.html",
-    params:
-        region="ITS1",
     log:
         "logs/frogs/itsx.log",
     threads: 2
+    params:
+        region="ITS1",
     wrapper:
         "master/bio/frogs/itsx"
 
@@ -113,18 +113,18 @@ rule taxonomic_affiliation:
         biom="results/frogs/itsx_abundance.biom",
         fasta="results/frogs/itsx.fasta",
         reference=config["tax_db"],  # required, BLAST reference database for taxonomic affiliation 
-        #https://raw.githubusercontent.com/geraldinepascal/FROGS/v5.0.2/test/data/ITS1.rdp.fasta and following
+        #https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data/ITS1.rdp.fasta and following
     output:
         biom="results/frogs/affiliation_abundance.biom",
         html="report/frogs/taxonomic_affiliation.html",
-    params:
-        tax_consensus_tag="blast_taxonomy",  # tag for consensus taxonomy in BIOM file
-        rdp=True,  # use RDP classifier instead of BLAST for taxonomic affiliation
-    resources:
-        mem_gb=4,  # memory allocation for the Java process
     log:
         "logs/frogs/taxonomic_affiliation.log",
     threads: 2
+    resources:
+        mem_gb=4,  # memory allocation for the Java process
+    params:
+        tax_consensus_tag="blast_taxonomy",  # tag for consensus taxonomy in BIOM file
+        rdp=True,  # use RDP classifier instead of BLAST for taxonomic affiliation
     wrapper:
         "master/bio/frogs/taxonomic_affiliation"
 
@@ -139,13 +139,13 @@ rule affiliation_filters:
         impacted="results/frogs/impacted_clusters.tsv",
         impacted_multihit="results/frogs/impacted_clusters_multihit.tsv",
         html="report/frogs/affiliation_filters.html",
+    log:
+        "logs/frogs/affiliation_filters.log",
+    threads: 2
     params:
         taxonomic_ranks="Domain Phylum Class Order Family Genus Species",  # Default value of this option
         delete=True,
         min_rdp_bootstrap="Species:0.999",
-    log:
-        "logs/frogs/affiliation_filters.log",
-    threads: 2
     wrapper:
         "master/bio/frogs/affiliation_filters"
 
@@ -155,7 +155,7 @@ rule affiliation_postprocess:
         biom="results/frogs/affiliation_filtered.biom",
         fasta="results/frogs/affiliation_filtered.fasta",
         reference=storage.http(
-            "https://raw.githubusercontent.com/geraldinepascal/FROGS/v5.0.2/test/data/Unite_extract_ITS1.fasta",
+            "https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data/Unite_extract_ITS1.fasta",
             keep_local=True,
         ),
     output:
@@ -176,10 +176,10 @@ rule normalisation:
         biom="results/frogs/normalisation_abundance.biom",
         fasta="results/frogs/normalisation.fasta",
         html="report/frogs/normalisation.html",
-    params:
-        sampling_by_min=True,
     log:
         "logs/frogs/normalisation.log",
+    params:
+        sampling_by_min=True,
     wrapper:
         "master/bio/frogs/normalisation"
 
@@ -198,26 +198,29 @@ rule tree:
         "master/bio/frogs/tree"
 
 
-rule cluster_stats:
+rule cluster_asv_report:
     input:
         biom="results/frogs/normalisation_abundance.biom",
     output:
-        html="report/frogs/cluster_stats.html",
+        html="report/frogs/cluster_asv_report.html",
     log:
-        "logs/frogs/cluster_stats.log",
+        "logs/frogs/cluster_asv_report.log",
     wrapper:
-        "master/bio/frogs/cluster_stats"
+        "master/bio/frogs/cluster_asv_report"
 
 
-rule affiliation_stats:
+rule affiliation_report:
     input:
         biom="results/frogs/normalisation_abundance.biom",
     output:
-        html="report/frogs/affiliation_stats.html",
+        html="report/frogs/affiliation_report.html",
     log:
-        "logs/frogs/affiliation_stats.log",
+        "logs/frogs/affiliation_report.log",
+    params:
+        tax_consensus_tag="blast_taxonomy",
+        multiple_tag="blast_affiliations",
     wrapper:
-        "master/bio/frogs/affiliation_stats"
+        "master/bio/frogs/affiliation_report"
 
 
 rule biom_to_tsv:
