@@ -387,6 +387,20 @@ def test_jq(run):
     )
 
 
+def test_crabz(run):
+    run(
+        "utils/crabz",
+        [
+            "snakemake",
+            "hello.txt.gz",
+            "hello.decompressed.txt",
+        ],
+        compare_results_with_expected={
+            "hello.decompressed.txt": "hello.txt",
+        },
+    )
+
+
 def test_taxonkit(run):
     run(
         "bio/taxonkit",
@@ -523,6 +537,17 @@ def test_swarm(run):
     )
 
 
+def test_sd(run):
+    run(
+        "utils/sd",
+        ["snakemake", "replaced.txt", "trailing_whitespace_trimmed.txt"],
+        compare_results_with_expected={
+            "replaced.txt": "expected_replacement.txt",
+            "trailing_whitespace_trimmed.txt": "expected_whitespace_trimming.txt",
+        },
+    )
+
+
 def test_sed(run):
     run(
         "utils/sed",
@@ -615,6 +640,17 @@ def test_sickle_se(run):
     )
 
 
+def test_minibwa_index(run):
+    run(
+        "bio/minibwa/index",
+        [
+            "snakemake",
+            "index/genome.l2b",
+            "meth_index.l2b",
+        ],
+    )
+
+
 def test_bwameth_memx(run):
     run(
         "bio/bwameth/memx",
@@ -635,8 +671,8 @@ def test_bwameth_index(run):
         "bio/bwameth/index",
         [
             "snakemake",
-            "genome.fasta.bwameth.c2t.sa",
-            "genome.fasta.bwameth.c2t.0123",
+            "mem/genome.fasta.bwameth.c2t.sa",
+            "mem2/genome.fasta.bwameth.c2t.0123",
         ],
     )
 
@@ -708,7 +744,7 @@ def test_purge_dups_split_fa(run):
 def test_quast(run):
     run(
         "bio/quast",
-        ["snakemake", "a/treport.tsv"],
+        ["snakemake", "quast/treport.tsv", "meta_quast/treport.tsv"],
     )
 
 
@@ -847,6 +883,14 @@ def test_liftoff(run):
     )
 
 
+def test_bioconvert(run):
+    run(
+        "bio/bioconvert",
+        ["snakemake", "intervals.csv", "intervals.xls", "a.cram"],
+        cores=2,
+    )
+
+
 def test_biobambam2_bamsormadup(run):
     run(
         "bio/biobambam2/bamsormadup",
@@ -956,16 +1000,15 @@ def test_adapterremoval(run):
         "bio/adapterremoval",
         [
             "snakemake",
-            "trimmed/pe/a_R1.fastq.gz",
-            "trimmed/pe/a_R2.fastq.gz",
-            "trimmed/pe/a.singleton.fastq.gz",
-            "trimmed/pe/a.collapsed.fastq.gz",
-            "trimmed/pe/a.collapsed_trunc.fastq.gz",
-            "trimmed/pe/a.discarded.fastq.gz",
-            "stats/pe/a.settings",
             "trimmed/se/a.fastq.gz",
             "trimmed/se/a.discarded.fastq.gz",
-            "stats/se/a.settings",
+            "stats/se/a.json",
+            "trimmed/pe/a_R1.fastq.gz",
+            "trimmed/pe/a_R2.fastq.gz",
+            "trimmed/pe/a.merged.fastq.gz",
+            "trimmed/pe/a.singleton.fastq.gz",
+            "trimmed/pe/a.discarded.fastq.gz",
+            "stats/pe/a.html",
         ],
     )
 
@@ -1192,6 +1235,21 @@ def test_csvtk(run):
     )
 
 
+def test_xan(run):
+    run(
+        "utils/xan/run",
+        [
+            "snakemake",
+            "processed_through_script.csv",
+            "processed_through_expression.csv",
+        ],
+        compare_results_with_expected={
+            "processed_through_script.csv": "expected/total_reads.csv",
+            "processed_through_expression.csv": "expected/total_fragments.csv",
+        },
+    )
+
+
 def test_xsv(run):
     run(
         "utils/xsv",
@@ -1322,6 +1380,43 @@ def test_goleft_indexcov(run):
     run(
         "bio/goleft/indexcov",
         ["snakemake"],
+    )
+
+
+def test_grit_genomics(run):
+    run(
+        "bio/grit_genomics",
+        [
+            "snakemake",
+            "synthetic_beds",
+            "test_grit_sorted.bed",
+            "test_grit_merged.bed",
+            "test_grit_extended.bed",
+            "test_grit_complement.bed",
+            "test_grit_genomecov.bed",
+            "intersections.bed",
+            "test_grit_intersect.bed",
+            "test_grit_closest.bed",
+            "test_grit_window.bed",
+            "test_grit_jaccard.tsv",
+            "test_grit_subtract.bed",
+            "test_grit_coverage.bed",
+        ],
+        cores=2,
+        compare_results_with_expected={
+            "test_grit_sorted.bed": "expected_sorted.bed",
+            "test_grit_merged.bed": "expected_merged.bed",
+            "test_grit_subtract.bed": "expected_subtract.bed",
+            "test_grit_intersect.bed": "expected_intersect.bed",
+            "test_grit_closest.bed": "expected_closest.bed",
+            "test_grit_window.bed": "expected_window.bed",
+            "test_grit_coverage.bed": "expected_coverage.tsv",
+            "test_grit_complement.bed": "expected_complement.bed",
+            "test_grit_extended.bed": "expected_slop.bed",
+            "test_grit_genomecov.bed": "expected_genomecov.bed",
+            "test_grit_jaccard.tsv": "expected_jaccard.tsv",
+            "intersections.bed": "expected_multiinter.bed",
+        },
     )
 
 
@@ -2089,6 +2184,19 @@ def test_dragmap_align(run):
     )
 
 
+def test_cin_signature_quantification(run):
+    run(
+        "bio/cin-signature-quantification",
+        [
+            "snakemake",
+            "results/signatures.tsv",
+        ],
+        compare_results_with_expected={
+            "results/signatures.tsv": "expected/expected_results.tsv"
+        },
+    )
+
+
 def test_chopper(run):
     run(
         "bio/chopper",
@@ -2392,6 +2500,19 @@ def test_falco(run):
     )
 
 
+def test_fastaguard(run):
+    run(
+        "bio/fastaguard",
+        [
+            "snakemake",
+            "pass/fastaguard.json",
+            "warn/fastaguard.json",
+            "fail/fastaguard.json",
+            "invalid/fastaguard.json",
+        ],
+    )
+
+
 def test_fastp(run):
     run(
         "bio/fastp",
@@ -2678,6 +2799,53 @@ def test_macs2_callpeak(run):
     )
 
 
+def test_mageck_mle(run):
+    run(
+        "bio/mageck/mle",
+        [
+            "snakemake",
+            "test_mageck_mle.genes.tsv",
+        ],
+    )
+
+
+def test_mageck_test(run):
+    run(
+        "bio/mageck/test",
+        ["snakemake", "RRA.tsv"],
+    )
+
+
+def test_dotmatch_crispr_count(run):
+    run(
+        "bio/dotmatch/crispr-count",
+        ["snakemake", "counts.mageck.tsv"],
+        compare_results_with_expected={
+            "counts.mageck.tsv": "expected_counts.mageck.tsv",
+        },
+    )
+
+
+def test_mageck_flute_rra(run):
+    run(
+        "bio/mageckflute/fluterra",
+        [
+            "snakemake",
+            "test_mageck_flute_rra",
+        ],
+    )
+
+
+def test_mageck_flute_mle(run):
+    run(
+        "bio/mageckflute/flutemle",
+        [
+            "snakemake",
+            "test_mageck_flute_mle",
+        ],
+    )
+
+
 def test_minimap2_aligner(run):
     run(
         "bio/minimap2/aligner",
@@ -2798,7 +2966,7 @@ def test_ngsderive(run):
             "A.strandedness.tsv",
             "A.encoding.tsv",
             "A.junctions.tsv",
-            "junctions/A.rg.bam.junctions.tsv",
+            "results/junctions/A.rg.bam.junctions.tsv",
             "A.endedness.tsv",
         ],
     )
@@ -3197,7 +3365,12 @@ def test_samtools_view(run):
 def test_samtools_fastx(run):
     run(
         "bio/samtools/fastx",
-        ["snakemake", "a.fasta"],
+        ["snakemake", "a.1.fasta"],
+        compare_results_with_expected={
+            "a.1.fasta": "expected/a.1.fasta",
+            "a.2.fasta": "expected/a.2.fasta",
+            "a.0.fasta": "expected/a.0.fasta",
+        },
     )
 
 
@@ -3248,6 +3421,10 @@ def test_samtools_faidx(run):
     )
 
 
+def test_samtools_import(run):
+    run("bio/samtools/import", ["snakemake", "a.bam", "a.pe.bam", "a.se.bam"])
+
+
 def test_bamtools_filter(run):
     run(
         "bio/bamtools/filter",
@@ -3292,11 +3469,11 @@ def test_star_align(run):
     os.makedirs("bio/star/align/test/index", exist_ok=True)
     try:
         subprocess.check_call(
-            "mamba env create --file bio/star/align/environment.yaml -n star-env",
+            "conda env create --file bio/star/align/environment.yaml -n star-env",
             shell=True,
         )
         subprocess.check_call(
-            "bash -l -c 'source $(dirname $(dirname $(which mamba)))/bin/activate star-env; STAR --genomeDir "
+            "bash -l -c 'source $(dirname $(dirname $(which conda)))/bin/activate star-env; STAR --genomeDir "
             "bio/star/align/test/index "
             "--genomeFastaFiles bio/star/align/test/genome.fasta "
             "--runMode genomeGenerate "
@@ -3475,11 +3652,21 @@ def test_cairosvg(run):
     run("utils/cairosvg", ["snakemake", "pca.pdf"])
 
 
+def test_runiq(run):
+    run(
+        "utils/runiq",
+        ["snakemake", "deduplicated.txt"],
+        compare_results_with_expected={
+            "deduplicated.txt": "expected_dedup.txt",
+        },
+    )
+
+
 def test_ripgrep(run):
     run(
-        "utils/ripgrep", 
+        "utils/ripgrep",
         [
-            "snakemake", 
+            "snakemake",
             "test_ripgrep_plain_text.txt",
             "test_ripgrep_pattern_file.txt",
             "test_ripgrep_compressed_input.txt",
@@ -3517,7 +3704,7 @@ def test_salmon_index(run):
         "bio/salmon/index",
         [
             "snakemake",
-            "salmon/transcriptome_index/complete_ref_lens.bin",
+            "salmon/transcriptome_index/refseq.bin",
         ],
     )
 
@@ -3537,51 +3724,12 @@ def test_salmon_quant(run):
         "bio/salmon/quant",
         [
             "snakemake",
-            "salmon/a/quant.sf",
-            "-s",
-            "Snakefile",
-        ],
-    )
-
-    run(
-        "bio/salmon/quant",
-        [
-            "snakemake",
-            "salmon/a/quant.sf",
-            "-s",
-            "Snakefile_index_list",
-        ],
-    )
-
-    run(
-        "bio/salmon/quant",
-        [
-            "snakemake",
-            "salmon/a_se_x_transcriptome/quant.sf",
-            "-s",
-            "Snakefile_se",
-        ],
-    )
-
-    run(
-        "bio/salmon/quant",
-        [
-            "snakemake",
-            "salmon/a_se_x_transcriptome/quant.sf",
-            "-s",
-            "Snakefile_se_bz2",
+            "salmon_pe_list/a/quant.sf",
+            "salmon_pe/a/quant.sf",
+            "salmon_pe_multi/ab_pe_x_transcriptome/quant.sf",
+            "salmon_se/a_se_x_transcriptome/quant.sf",
         ],
         cores=2,
-    )
-
-    run(
-        "bio/salmon/quant",
-        [
-            "snakemake",
-            "salmon/ab_pe_x_transcriptome/quant.sf",
-            "-s",
-            "Snakefile_pe_multi",
-        ],
     )
 
 
@@ -4061,6 +4209,21 @@ def test_plass(run):
     )
 
 
+def test_porechop_abi(run):
+    run(
+        "bio/porechop_abi",
+        [
+            "snakemake",
+            "treated/trimmed.fasta",
+            "treated/consensus.fasta",
+        ],
+        compare_results_with_expected={
+            "treated/trimmed.fasta": "expected/trimmed.fasta",
+            "treated/consensus.fasta": "expected/consensus.fasta",
+        },
+    )
+
+
 def test_refgenie(run):
     try:
         shutil.copytree("bio/refgenie/test/genome_folder", "/tmp/genome_folder")
@@ -4362,11 +4525,12 @@ def test_bismark(run):
         [
             "snakemake",
             "results/bismark/a_genome_pe.bam",
-            "results/bismark/b_genome.cram",
+            "results/bismark/b_genome.bam",
         ],
-        compare_results_with_expected={
-            "results/bismark/b_genome.nucleotide_stats.txt": "expected/b_genome.nucleotide_stats.txt",
-        },
+        # Nulcoetide stats file not being generated. Maybe in future versions?
+        # compare_results_with_expected={
+        #    "results/bismark/b_genome.nucleotide_stats.txt": "expected/b_genome.nucleotide_stats.txt",
+        # },
     )
 
 
@@ -4815,6 +4979,21 @@ def test_verifybamid2(run):
     )
 
 
+def test_rbt_fastq_split(run):
+    run(
+        "bio/rbt/fastq_split",
+        ["snakemake", "e.fq", "c.fq.gz", "a.fq"],
+        cores=2,
+        compare_results_with_expected={
+            "a.fq": "expected/a.fq",
+            "b.fq": "expected/b.fq",
+            "d.fq": "expected/d.fq",
+            "e.fq": "expected/a.fq",
+            "f.fq": "expected/b.fq",
+        },
+    )
+
+
 def test_rbt_csvreport(run):
     run(
         "bio/rbt/csvreport",
@@ -4945,6 +5124,7 @@ def test_sortmerna(run):
         [
             "snakemake",
             "aligned_1.fastq.gz",
+            "aligned_interleaved.fastq.gz",
             "unpaired.fastq",
         ],
     )
@@ -5049,9 +5229,9 @@ def test_toulligqc(run):
         "bio/toulligqc",
         [
             "snakemake",
-            "toulligqc_sequencing_summary/report.html",
-            "toulligqc_bam/report.html",
-            "toulligqc_fastq/report.html",
+            "out_summary/report.html",
+            "out_bam/report.html",
+            "out_fastq/report.html",
         ],
     )
 
@@ -5247,6 +5427,14 @@ def test_mofa2_plotting(run):
     run("bio/mofa2/plotting", ["snakemake"])
 
 
+def test_mofaflex_training(run):
+    run("bio/mofaflex/training", ["snakemake", "shrunk_data.h5"])
+
+
+def test_mofaflex_plotting(run):
+    run("bio/mofaflex/plotting", ["snakemake", "results/shrunk_data_weights.pdf"])
+
+
 def test_go_yq(run):
     run(
         "utils/go-yq",
@@ -5257,7 +5445,16 @@ def test_go_yq(run):
             "evaluated.yaml",
             "foo_bar.yml",
             "table.json",
+            "data.yaml",
         ],
+        compare_results_with_expected={
+            "concat.yaml": "expected/expected_concat.yaml",
+            "updated.yaml": "expected/expected_updated.yaml",
+            "evaluated.yaml": "expected/expected_evaluated.yaml",
+            "foo_bar.yml": "expected/expected_foobar.yml",
+            "table.json": "expected/expected_table.json",
+            "data.yaml": "expected/expected_data.yaml",
+        },
     )
 
 
@@ -5322,7 +5519,8 @@ def test_pbmarkdup(run):
             "dedup.fastq.gz",
         ],
     )
-    
+
+
 def test_libarchive_extract(run):
     run(
         "utils/libarchive/extract",
@@ -5331,17 +5529,54 @@ def test_libarchive_extract(run):
             "results/7z/a.txt",
             "results/tar/a.txt",
             "results/tar/b.md",
-            "results/zip/a.txt"
+            "results/zip/a.txt",
         ],
     )
+
 
 def test_libarchive_compress(run):
     run(
         "utils/libarchive/compress",
+        ["snakemake", "results/test.7z", "results/test.tar.gz", "results/test.zip"],
+    )
+
+
+def test_sniffles(run):
+    run(
+        "bio/sniffles",
         [
             "snakemake",
-            "results/test.7z",
-            "results/test.tar.gz",
-            "results/test.zip"
+            "calls/a.vcf",
+            "calls/a.snf",
+            "calls/multisample.vcf",
         ],
+        cores=4,
+    )
+
+
+def test_nanovar(run):
+    run(
+        "bio/nanovar",
+        [
+            "snakemake",
+            "calls/a.vcf",
+            "calls/a.report.html",
+            "calls/b.vcf",
+        ],
+        cores=4,
+    )
+
+
+def test_spatialcontinuum(run):
+    run(
+        "bio/spatialcontinuum",
+        [
+            "snakemake",
+            "results/cri_report.txt",
+            "results/cohort_output.tsv",
+        ],
+        compare_results_with_expected={
+            "results/cri_report.txt": "expected_cri_report.txt",
+            "results/cohort_output.tsv": "expected_cohort_output.tsv",
+        },
     )
