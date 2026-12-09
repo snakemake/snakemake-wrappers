@@ -18,7 +18,67 @@ def _as_list(val):
     return [val] if isinstance(val, str) else list(val)
 
 
-def _finalize_output(src: Path, dst: str):
+def _open_input(path: str):
+    if path.endswith(".gz"):
+        return gzip.open(path, "rb")
+    if path.endswith(".bz2"):
+        return bz2.open(path, "rb")
+    if path.endswith(".xz"):
+        return lzma.open(path, "rb")
+    return open(path, "rb")
+
+
+def _count_records_up_to(paths, limit: int) -> int:
+    """Count sequence records across input files, stopping once `limit` is reached."""
+    count = 0
+    for path in paths:
+        with _open_input(path) as fh:
+            first = fh.readline()
+            if not first:
+                continue
+            if first.startswith(b"@"):
+                # FASTQ: 4 lines per record
+                lines = 1
+                for _ in fh:
+                    lines += 1
+                    if lines % 4 == 0:
+                        count += 1
+                        if count >= limit:
+                            return count
+                if lines % 4 != 0:
+                    count += 1
+            elif first.startswith(b">"):
+                # FASTA: count header lines
+                count += 1
+                if count >= limit:
+                    return count
+                for line in fh:
+                    if line.startswith(b">"):
+                        count += 1
+                        if count >= limit:
+                            return count
+            else:
+                count += 1
+            if count >= limit:
+                return count
+    return count
+
+
+def _decompress_if_needed(path: str, dst: Path) -> str:
+    if path.endswith((".gz", ".bz2", ".xz")):
+        with _open_input(path) as in_f, open(dst, "wb") as out_f:
+            shutil.copyfileobj(in_f, out_f)
+        return str(dst)
+    return path
+
+
+def _finalize_output(src: Path, dst: str, allow_empty: bool):
+    if not src.exists():
+        if not allow_empty:
+            raise RuntimeError(
+                f"Expected Kraken2 output '{src}' was not created for '{dst}'; "
+                "k2 classify may have failed."
+            )
     Path(dst).parent.mkdir(parents=True, exist_ok=True)
     if dst.endswith(".gz"):
         with gzip.open(dst, "wb") as out_f:
@@ -90,14 +150,40 @@ if paired:
 else:
     input_reads = fq1
 
-reads_str = " ".join(shlex.quote(f) for f in input_reads)
-paired_flag = "--paired" if paired else ""
+has_seq_out = bool(
+    snakemake.output.get("classified_out") or snakemake.output.get("unclassified_out")
+)
+if is_multi_db and paired and has_seq_out:
+    raise ValueError(
+        "Paired-end classified_out/unclassified_out is not supported with multiple "
+        "databases in Kraken2 2.17.1 due to an upstream bug in k2 process_paired."
+    )
 
+# Peek up to `threads` records to detect empty inputs and avoid Kraken2 2.17.1's
+# multi-DB merge crash when threads > record_count.
+record_check_files = fq1 if paired else input_reads
+seen_records = _count_records_up_to(record_check_files, max(1, snakemake.threads))
+inputs_empty = seen_records == 0
+threads = (
+    max(1, min(snakemake.threads, seen_records)) if is_multi_db else snakemake.threads
+)
+
+paired_flag = "--paired" if paired else ""
 report_out = snakemake.output.get("report", "")
 
 with TemporaryDirectory() as tempdir:
     tmp = Path(tempdir)
     to_finalize = []
+
+    if is_multi_db and has_seq_out:
+        # Kraken2 2.17.1's multi-DB sequence extractor opens inputs uncompressed
+        effective_reads = [
+            _decompress_if_needed(f, tmp / f"input_{i}.fq")
+            for i, f in enumerate(input_reads)
+        ]
+    else:
+        effective_reads = input_reads
+    reads_str = " ".join(shlex.quote(f) for f in effective_reads)
 
     if report_out:
         tmp_report = tmp / "report.tsv"
@@ -146,7 +232,7 @@ with TemporaryDirectory() as tempdir:
     shell(
         "k2 classify"
         " --db {db_arg}"
-        " --threads {snakemake.threads}"
+        " --threads {threads}"
         " {paired_flag}"
         " {report_flag}"
         " {output_flag}"
@@ -158,4 +244,4 @@ with TemporaryDirectory() as tempdir:
     )
 
     for src, dst in to_finalize:
-        _finalize_output(src, dst)
+        _finalize_output(src, dst, allow_empty=inputs_empty)

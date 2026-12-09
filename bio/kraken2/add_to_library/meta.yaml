@@ -14,5 +14,7 @@ notes: |
   Adds one or more sequence files to a Kraken2 database library.
   Requires a valid database directory initialized for Kraken2.
   The output ``db`` path must be ``<input.db>/library/added`` as required by Kraken2.
+  Pass all FASTA files for a database together in ``input.fasta`` because Snakemake
+  recreates declared output directories before re-running a rule.
   This step updates library contents only; run the build step afterward
   to generate searchable database indices.

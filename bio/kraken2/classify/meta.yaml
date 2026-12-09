@@ -22,3 +22,4 @@ notes: |
   Input files may be gzip, bzip2, or xz compressed.
   For each database, ``hash``, ``opts``, and ``taxo`` must point to ``hash.k2d``, ``opts.k2d``, and ``taxo.k2d`` in the same directory.
   Multi-database classification additionally requires ``seqid2taxid.map`` and ``taxonomy/{names,nodes}.dmp`` in the database directories, as required by ``k2 classify``.
+  Paired-end ``classified_out`` / ``unclassified_out`` with multiple databases is rejected because of an upstream bug in Kraken2 2.17.1 (``k2 process_paired``).
