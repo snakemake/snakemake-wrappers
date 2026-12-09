@@ -3733,7 +3733,7 @@ def test_salmon_quant(run):
     )
 
 
-def test_kraken2(run):
+def test_kraken2_classify(run):
     run(
         "bio/kraken2/classify",
         [
@@ -3748,6 +3748,8 @@ def test_kraken2(run):
         ],
     )
 
+
+def test_kraken2_build(run):
     run(
         "bio/kraken2/build",
         [
@@ -3758,6 +3760,8 @@ def test_kraken2(run):
         ],
     )
 
+
+def test_kraken2_add_to_library(run):
     run(
         "bio/kraken2/add_to_library",
         [
