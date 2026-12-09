@@ -9,18 +9,39 @@ rule kraken2_classify_pe:
         report="kraken2/pe/{sample}.report.tsv",
         classif="kraken2/pe/{sample}.kraken2.tsv",
         classified_out=[
-            "kraken2/pe/{sample}.classified_1.fastq",
-            "kraken2/pe/{sample}.classified_2.fastq",
+            "kraken2/pe/{sample}.classified_R1.fastq",
+            "kraken2/pe/{sample}.classified_R2.fastq",
         ],
         unclassified_out=[
-            "kraken2/pe/{sample}.unclassified_1.fastq",
-            "kraken2/pe/{sample}.unclassified_2.fastq",
+            "kraken2/pe/{sample}.unclassified_R1.fastq",
+            "kraken2/pe/{sample}.unclassified_R2.fastq",
         ],
     log:
-        "logs/kraken2/classify/{sample}.log",
+        "logs/kraken2/classify/pe/{sample}.log",
     threads: 4
+    params:
+        extra="",
     wrapper:
-        "master/bio/kraken2/classify/"
+        "master/bio/kraken2/classify"
+
+
+rule kraken2_classify_pe_multi:
+    input:
+        fq1=["reads/{sample}_R1.1.fastq", "reads/{sample}_R1.2.fastq"],
+        fq2=["reads/{sample}_R2.1.fastq", "reads/{sample}_R2.2.fastq"],
+        hash="test_db/hash.k2d",  # this filename is required by kraken2
+        opts="test_db/opts.k2d",  # this filename is required by kraken2
+        taxo="test_db/taxo.k2d",  # this filename is required by kraken2
+    output:
+        report="kraken2/pe_multi/{sample}.report.tsv",
+        classif="kraken2/pe_multi/{sample}.kraken2.tsv",
+    log:
+        "logs/kraken2/classify/pe_multi/{sample}.log",
+    threads: 4
+    params:
+        extra="",
+    wrapper:
+        "master/bio/kraken2/classify"
 
 
 rule kraken2_classify_se:
@@ -32,10 +53,32 @@ rule kraken2_classify_se:
     output:
         report="kraken2/se/{sample}.report.tsv",
         classif="kraken2/se/{sample}.kraken2.tsv",
-        classified_out="kraken2/se/{sample}.classified.fastq",
-        unclassified_out="kraken2/se/{sample}.unclassified.fastq",
+        classified_out="kraken2/se/{sample}.classified.fastq.gz",
+        unclassified_out="kraken2/se/{sample}.unclassified.fastq.gz",
     log:
-        "logs/kraken2/classify/{sample}.log",
+        "logs/kraken2/classify/se/{sample}.log",
     threads: 4
+    params:
+        extra="",
     wrapper:
-        "master/bio/kraken2/classify/"
+        "master/bio/kraken2/classify"
+
+
+rule kraken2_classify_multidb:
+    input:
+        fq1="reads/{sample}_R1.fastq",
+        hash=["test_db/hash.k2d", "test_db2/hash.k2d"],
+        opts=["test_db/opts.k2d", "test_db2/opts.k2d"],
+        taxo=["test_db/taxo.k2d", "test_db2/taxo.k2d"],
+    output:
+        report="kraken2/multidb/{sample}.report.tsv",
+        classif="kraken2/multidb/{sample}.kraken2.tsv",
+        classified_out="kraken2/multidb/{sample}.classified.fastq",
+        unclassified_out="kraken2/multidb/{sample}.unclassified.fastq",
+    log:
+        "logs/kraken2/classify/multidb/{sample}.log",
+    threads: 4
+    params:
+        extra="",
+    wrapper:
+        "master/bio/kraken2/classify"

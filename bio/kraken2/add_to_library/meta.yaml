@@ -7,11 +7,12 @@ input:
   - db: Path to the Kraken2 database directory.
   - fasta: One or more FASTA files to add to the library.
 output:
-  - db: Directory where added sequence records are stored (library/added/).
+  - db: Directory where added sequence records are stored (``<db>/library/added/``).
 params:
-  - extra: (optional) Additional arguments passed to `k2 add-to-library`.
+  - extra: (optional) Additional arguments passed to ``k2 add-to-library``.
 notes: |
   Adds one or more sequence files to a Kraken2 database library.
   Requires a valid database directory initialized for Kraken2.
+  The output ``db`` path must be ``<input.db>/library/added`` as required by Kraken2.
   This step updates library contents only; run the build step afterward
   to generate searchable database indices.

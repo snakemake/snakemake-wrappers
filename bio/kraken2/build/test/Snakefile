@@ -10,6 +10,7 @@ rule kraken2_build:
         ),
     log:
         "{db}/build.log",
+    threads: 2
     params:
         extra="",
     wrapper:

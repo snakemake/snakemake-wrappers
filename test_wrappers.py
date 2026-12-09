@@ -3732,30 +3732,40 @@ def test_salmon_quant(run):
         cores=2,
     )
 
+
 def test_kraken2(run):
-    run( 
+    run(
         "bio/kraken2/classify",
         [
-            "snakemake", 
-            "--cores", "1",  
-            "--use-conda", 
-            "-F", 
+            "snakemake",
             "kraken2/pe/a.report.tsv",
-            "kraken2/pe/a.classified_1.fastq",
+            "kraken2/pe/a.classified_R1.fastq",
+            "kraken2/pe_multi/a.report.tsv",
             "kraken2/se/b.report.tsv",
-            "kraken2/se/b.classified.fastq",
+            "kraken2/se/b.classified.fastq.gz",
+            "kraken2/multidb/b.report.tsv",
+            "kraken2/multidb/b.classified.fastq",
         ],
     )
 
     run(
         "bio/kraken2/build",
-        ["snakemake", "--cores", "1",  "--use-conda", "-F", "test_db/hash.k2d", "test_db/opts.k2d", "test_db/taxo.k2d"],
+        [
+            "snakemake",
+            "test_db/hash.k2d",
+            "test_db/opts.k2d",
+            "test_db/taxo.k2d",
+        ],
     )
 
     run(
-        "bio/kraken2/add_to_library", 
-        ["snakemake", "--cores", "1", "--use-conda", "-F", "test_db/library/added"]
-    )    
+        "bio/kraken2/add_to_library",
+        [
+            "snakemake",
+            "test_db/library/added",
+        ],
+    )
+
 
 def test_gseapy_gsea(run):
     run(

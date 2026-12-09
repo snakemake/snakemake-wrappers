@@ -3,4 +3,4 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  - kraken2=2.17.1
+  - kraken2 =2.17.1
