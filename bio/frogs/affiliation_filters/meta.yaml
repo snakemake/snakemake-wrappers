@@ -1,75 +1,76 @@
 name: frogs_affiliation_filters
 url: https://frogs.toulouse.inrae.fr/
 description: >
-      `FROGS <https://frogs.toulouse.inrae.fr/>`_
-      Filters an abundance biom file on affiliations metrics using FROGS 
-      ``affiliation_filters.py`` function.
+        `FROGS <https://frogs.toulouse.inrae.fr/>`_
+        Filters an abundance biom file on affiliations metrics using FROGS 
+        ``affiliation_filters.py`` function.
 authors:
-      - Cédric Midoux
-      - Olivier Rué
+        - Cédric Midoux
+        - Olivier Rué
+        - FROGS Team <https://frogs.inrae.fr/contact>
 input:
-      - biom: The input BIOM file
-      - fasta: The input FASTA file
+        - biom: The input BIOM file
+        - fasta: The input FASTA file
 output:
-      - biom: The filtered BIOM file output
-      - fasta: The filtered FASTA file output
-      - html: The HTML file containing the graphs
-      - impacted: >
-              The abundance file that summarizes all the clusters impacted (deleted or
-              with affiliations masked)
-      - impacted_multihit: >
-              The multihit TSV file associated with impacted ASV
+        - biom: The filtered BIOM file output
+        - fasta: The filtered FASTA file output
+        - html: The HTML file containing the graphs
+        - impacted: >
+                  The abundance file that summarizes all the clusters impacted (deleted or
+                  with affiliations masked)
+        - impacted_multihit: >
+                  The multihit TSV file associated with impacted ASV
 params:
-      - taxonomy_ranks: >
-              The ordered ranks levels used in the metadata taxonomy. 
-              (``Domain Phylum Class Order Family Genus Species`` by default).
-      - taxonomy_tag: >
-              The metadata tag used in BIOM file to store the taxonomy. Use this
-              parameter if the taxonomic affiliation has been processed by a software
-              that adds only one affiliation or if you does not have a metadata with
-              the consensus taxonomy. Not allowed with ``params.tax_consensus_tag``. 
-              (Default: None)
-      - tax_consensus_tag: >
-              The metadata tag used in BIOM file to store the consensus taxonomy. This
-              parameter is used instead of ``params.taxonomy_tag`` when you have several
-              affiliations for each ASV. (``blast_taxonomy`` by default)
-      - multiple_tag: >
-              The metadata tag used in BIOM file to store the list of possible
-              taxonomies. Use this parameter if the taxonomic affiliation has been
-              processed by a software that adds several affiliation in the BIOM file
-              (same score ambiguity in example). (None by default)
-      - bootstrap_tag: >
-              The metadata tag used in BIOM file to store the taxonomy bootstraps.
-              (None by default)
-      - identity_tag: >
-              The metadata tag used in BIOM file to store the alignment identity.
-              (None by default)
-      - coverage_tag: >
-              The metadata tag used in BIOM file to store the alignment observation
-              coverage. (None by default)
-      - mask: >
-              If affiliations do not respect one of the filter they are replaced by NA
-              (mutually exclusive with ``params.delete``) (False by default)
-      - delete: >
-              If affiliations do not respect one of the filter the entire ASV is
-              deleted (mutually exclusive with ``params.mask``) (False by default)
-      - ignore_blast_taxa: >
-              Taxon list to masks/delete in BLAST affiliations. (None by default)
-      - keep_blast_taxa: >
-              Taxon list to keep in BLAST affiliations. All others affiliations will be
-              masks/delete. (None by default)
-      - min_rdp_bootstrap: >
-              The minimal RDP bootstrap must be superior to this value (between 0 and 1).
-              Should be passed as a string like ``'TAXONOMIC_LEVEL:MIN_BOOTSTRAP'``
-      - min_blast_identity: >
-              The number corresponding to the blast percentage identity (between 0 and 100).
-      - min_blast_coverage: >
-              The number corresponding to the query blast percentage coverage (between 0 and 100).
-      - min_blast_subject_coverage: >
-              The number min corresponding to the subject blast percentage coverage (between 0 and 100).
-      - max_blast_subject_coverage: >
-              The number max corresponding to the subject blast percentage coverage (between 0 and 100).
-      - max_blast_evalue: >
-              The number corresponding to the blast e-value (between 0 and 1).
-      - min_blast_length: >
-              The number corresponding to the blast length.
+        - taxonomy_ranks: >
+                  The ordered ranks levels used in the metadata taxonomy. 
+                  (``Domain Phylum Class Order Family Genus Species`` by default).
+        - taxonomy_tag: >
+                  The metadata tag used in BIOM file to store the taxonomy. Use this
+                  parameter if the taxonomic affiliation has been processed by a software
+                  that adds only one affiliation or if you does not have a metadata with
+                  the consensus taxonomy. Not allowed with ``params.tax_consensus_tag``. 
+                  (Default: None)
+        - tax_consensus_tag: >
+                  The metadata tag used in BIOM file to store the consensus taxonomy. This
+                  parameter is used instead of ``params.taxonomy_tag`` when you have several
+                  affiliations for each ASV. (``blast_taxonomy`` by default)
+        - multiple_tag: >
+                  The metadata tag used in BIOM file to store the list of possible
+                  taxonomies. Use this parameter if the taxonomic affiliation has been
+                  processed by a software that adds several affiliation in the BIOM file
+                  (same score ambiguity in example). (None by default)
+        - bootstrap_tag: >
+                  The metadata tag used in BIOM file to store the taxonomy bootstraps.
+                  (None by default)
+        - identity_tag: >
+                  The metadata tag used in BIOM file to store the alignment identity.
+                  (None by default)
+        - coverage_tag: >
+                  The metadata tag used in BIOM file to store the alignment observation
+                  coverage. (None by default)
+        - mask: >
+                  If affiliations do not respect one of the filter they are replaced by NA
+                  (mutually exclusive with ``params.delete``) (False by default)
+        - delete: >
+                  If affiliations do not respect one of the filter the entire ASV is
+                  deleted (mutually exclusive with ``params.mask``) (False by default)
+        - ignore_blast_taxa: >
+                  Taxon list to masks/delete in BLAST affiliations. (None by default)
+        - keep_blast_taxa: >
+                  Taxon list to keep in BLAST affiliations. All others affiliations will be
+                  masks/delete. (None by default)
+        - min_rdp_bootstrap: >
+                  The minimal RDP bootstrap must be superior to this value (between 0 and 1).
+                  Should be passed as a string like ``'TAXONOMIC_LEVEL:MIN_BOOTSTRAP'``
+        - min_blast_identity: >
+                  The number corresponding to the blast percentage identity (between 0 and 100).
+        - min_blast_coverage: >
+                  The number corresponding to the query blast percentage coverage (between 0 and 100).
+        - min_blast_subject_coverage: >
+                  The number min corresponding to the subject blast percentage coverage (between 0 and 100).
+        - max_blast_subject_coverage: >
+                  The number max corresponding to the subject blast percentage coverage (between 0 and 100).
+        - max_blast_evalue: >
+                  The number corresponding to the blast e-value (between 0 and 1).
+        - min_blast_length: >
+                  The number corresponding to the blast length.

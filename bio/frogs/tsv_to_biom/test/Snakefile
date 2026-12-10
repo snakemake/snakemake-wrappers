@@ -1,8 +1,10 @@
 rule tsv_to_biom:
     input:
         tsv="results/frogs/biom_to_tsv/{project}_abundance.tsv",  # required
+        multiaffi="results/frogs/biom_to_tsv/{project}_multihits.tsv",  # optional
     output:
-        biom="results/frogs/tsv_to_biom/{project}_abundance.biom",
+        biom="results/frogs/tsv_to_biom/{project}.biom",
+        fasta="results/frogs/tsv_to_biom/{project}.fasta",
     log:
         "logs/frogs/tsv_to_biom/{project}.log",
     wrapper:

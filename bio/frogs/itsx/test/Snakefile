@@ -1,10 +1,10 @@
 rule itsx:
     input:
-        fasta="results/frogs/remove_chimera/{project}.fasta",  # required, come from remove_chimera step
-        biom="results/frogs/remove_chimera/{project}.biom",  # required, come from remove_chimera step
+        biom="results/frogs/cluster_filters/{project}.biom",  # required, come from cluster_filters step
+        fasta="results/frogs/cluster_filters/{project}.fasta",  # required, come from cluster_filters step
     output:
-        fasta="results/frogs/itsx/{project}.fasta",  # output FASTA out from ITSx
         biom="results/frogs/itsx/{project}.biom",  # output BIOM without chimera
+        fasta="results/frogs/itsx/{project}.fasta",  # output FASTA out from ITSx
         removed_sequences="results/frogs/itsx/{project}_itsx_removed.fasta",  # FASTA sequences file removed
         html="results/frogs/itsx/{project}.html",  # HTML report
     log:

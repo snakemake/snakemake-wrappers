@@ -1,17 +1,23 @@
 rule cluster_filters:
     input:
-        fasta="results/frogs/remove_chimera/{project}.fasta",  # required, come from remove_chimera step
         biom="results/frogs/remove_chimera/{project}.biom",  # required, come from remove_chimera step
+        fasta="results/frogs/remove_chimera/{project}.fasta",  # required, come from remove_chimera step
+        contaminant=storage.http(
+            "https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data/phi.fa",
+            keep_local=True,
+        ),  # optional, FASTA file of contaminant sequences
+        replicate="resources/replicates_file.tsv",  # optional, TSV file of replicate samples
     output:
-        fasta="results/frogs/cluster_filters/{project}.fasta",  # output fasta without chimera
         biom="results/frogs/cluster_filters/{project}.biom",  # output biom without chimera
+        fasta="results/frogs/cluster_filters/{project}.fasta",  # output fasta without chimera
         excluded="results/frogs/cluster_filters/{project}_excluded.tsv",  # optional, summary of excluded clusters
         html="results/frogs/cluster_filters/{project}.html",  # HTML report
     log:
         "logs/frogs/cluster_filters/{project}.log",
     threads: 2
     params:
-        min_sample_presence=1,  # keep clusters present in at least this number of samples
         min_abundance=0.00005,  # FROGS guidelines suggest 0.005% of overall abundance
+        min_sample_presence=3,  # keep clusters present in at least this number of samples
+        min_replicate_presence=0.5,  # keep clusters present in at least this proportion of replicates
     wrapper:
         "master/bio/frogs/cluster_filters"

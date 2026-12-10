@@ -1,10 +1,14 @@
 rule affiliation_postprocess:
     input:
-        fasta="results/frogs/cluster_filters/{project}.fasta",  # required, come from cluster_filters step
         biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required, come from taxonomic_affiliation step
+        fasta="results/frogs/cluster_filters/{project}.fasta",  # required, come from cluster_filters step
+        reference=storage.http(
+            "https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data/Unite_extract_ITS1.fasta",
+            keep_local=True,
+        ),  # required, reference database for taxonomic affiliation
     output:
-        fasta="results/frogs/affiliation_postprocess/{project}.fasta",  # output ASV fasta
         biom="results/frogs/affiliation_postprocess/{project}.biom",  # output whith refind affiliation annotations
+        fasta="results/frogs/affiliation_postprocess/{project}.fasta",  # output ASV fasta
         compo="results/frogs/affiliation_postprocess/{project}_composition.tsv",  # aggregated ASV composition
     log:
         "logs/frogs/affiliation_postprocess/{project}.log",

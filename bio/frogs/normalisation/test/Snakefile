@@ -1,14 +1,47 @@
-rule normalisation:
+rule normalisation_default:
     input:
-        fasta="results/frogs/cluster_filters/{project}.fasta",  # required
-        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required
+        biom="results/frogs/affiliation_postprocess/{project}.biom",  # required
+        fasta="results/frogs/affiliation_postprocess/{project}.fasta",  # required
     output:
-        biom="results/frogs/normalisation/{project}_normalise.biom",  # Normalised abundances 
-        fasta="results/frogs/normalisation/{project}_normalise.fasta",  # Normalised sequences
-        html="results/frogs/normalisation/{project}.html",  # HTML report
+        biom="results/frogs/normalisation/{project}_default.biom",  # Normalised abundances
+        fasta="results/frogs/normalisation/{project}_default.fasta",  # Normalised sequences
+        html="results/frogs/normalisation/{project}_default.html",  # HTML report
+    log:
+        "logs/frogs/normalisation/{project}_default.log",
+    wrapper:
+        "master/bio/frogs/normalisation"
+
+
+use rule normalisation_default as normalisation with:
+    output:
+        biom="results/frogs/normalisation/{project}.biom",
+        fasta="results/frogs/normalisation/{project}.fasta",
+        html="results/frogs/normalisation/{project}.html",
     log:
         "logs/frogs/normalisation/{project}.log",
     params:
+        num_reads=100,
+        delete_samples=True,
+
+
+use rule normalisation_default as normalisation_25K_delS with:
+    output:
+        biom="results/frogs/normalisation/{project}_25K_delS.biom",
+        fasta="results/frogs/normalisation/{project}_25K_delS.fasta",
+        html="results/frogs/normalisation/{project}_25K_delS.html",
+    log:
+        "logs/frogs/normalisation/{project}_25K_delS.log",
+    params:
+        num_reads=25000,
+        delete_samples=True,
+
+
+use rule normalisation_default as normalisation_by_min with:
+    output:
+        biom="results/frogs/normalisation/{project}_by_min.biom",
+        fasta="results/frogs/normalisation/{project}_by_min.fasta",
+        html="results/frogs/normalisation/{project}_by_min.html",
+    log:
+        "logs/frogs/normalisation/{project}_by_min.log",
+    params:
         sampling_by_min=True,
-    wrapper:
-        "master/bio/frogs/normalisation"

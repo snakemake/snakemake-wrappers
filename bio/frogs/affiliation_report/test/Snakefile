@@ -1,6 +1,6 @@
 rule affiliation_report:
     input:
-        biom="results/frogs/taxonomic_affiliation/{project}.biom",  # required
+        biom="results/frogs/normalisation/{project}.biom",  # required
     output:
         html="results/frogs/affiliation_report/{project}.html",  # HTML report
     log:
@@ -8,6 +8,10 @@ rule affiliation_report:
     threads: 1
     params:
         tax_consensus_tag="blast_taxonomy",  # required: either taxonomy_tag or tax_consensus_tag
+        identity_tag="perc_identity",  # required jointly with coverage_tag
+        coverage_tag="perc_query_coverage",  # required jointly with identity_tag
         multiple_tag="blast_affiliations",  # required jointly with tax_consensus_tag
+        rarefaction_ranks="Family Genus Species",  # optional
+        taxonomic_ranks="Domain Phylum Class Order Family Genus Species",  # Default value of this option
     wrapper:
         "master/bio/frogs/affiliation_report"

@@ -16,7 +16,10 @@ assert input_metadata, "[frogs/phyloseq_import_data] You must provide 'input.met
 
 ## Output
 output_rdata = snakemake.output.get("rdata", "phyloseq_asv.Rdata")
-output_html = snakemake.output.get("html", "phyloseq_import_summary.html")
+output_html = snakemake.output.get("html", "phyloseq_import_summary.nb.html")
+assert output_html.endswith(
+    ".nb.html"
+), f"[frogs/phyloseq_import_data] 'output.html' {output_html} must end with `.nb.html`."
 
 ## Parameters
 params = ""

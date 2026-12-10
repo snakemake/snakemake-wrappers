@@ -2637,17 +2637,18 @@ def test_freebayes(run):
 
 
 def test_frogs_affiliation_filters(run):
-    run(
-        "bio/frogs/affiliation_filters",
-        [
-            "snakemake",
-            "--cores",
-            "1",
-            "results/frogs/affiliation_filters/test_dataset.biom",
-            "--use-conda",
-            "-F",
-        ],
-    )
+    for mode in ["mask", "delete"]:
+        run(
+            "bio/frogs/affiliation_filters",
+            [
+                "snakemake",
+                "--cores",
+                "1",
+                f"results/frogs/affiliation_filters/test_dataset_{mode}.biom",
+                "--use-conda",
+                "-F",
+            ],
+        )
 
 
 def test_frogs_affiliation_report(run):
@@ -2700,6 +2701,7 @@ def test_frogs_biom_to_tsv(run):
             "--cores",
             "1",
             "results/frogs/biom_to_tsv/test_dataset_abundance.tsv",
+            "results/frogs/biom_to_tsv/test_dataset_multihits.tsv",
             "--use-conda",
             "-F",
         ],
@@ -2766,23 +2768,30 @@ def test_frogs_itsx(run):
 
 def test_frogs_meta(run):
     run(
-        "meta/bio/frogs/",
+        "meta/bio/frogs",
         [
             "snakemake",
-            "--cores",
-            "2",
-            "results/frogs/phylo_import.Rdata",
-            "--use-conda",
-            "-F",
+            "all",  # "results/frogs/15_phyloseq.Rdata",
+            "--wrapper-prefix",
+            f"file://{os.getcwd()}/",
             "--config",
             "input_archive_url=https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data/test_dataset.tar.gz",
+            "input_metadata=resources/metadata.tsv",
             "denoising_process=swarm",
             "denoising_five_prim=GGCGVACGGGTGAGTAA",
             "denoising_three_prim=GTGCCAGCNGCNGCGG",
+            "R1_size=267",
+            "R2_size=266",
+            "min_amplicon_size=44",
+            "max_amplicon_size=490",
             "min_abundance=0.00005",
-            "tax_db=resources/ITS1.rdp.fasta",
+            "tax_db_url=https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data",
+            "tax_db=ITS1.rdp.fasta",
+            "tax_db_files=bergeyTrainingTree.xml,genus_wordConditionalProbList.txt,ITS1.rdp.fasta.nhr,ITS1.rdp.fasta.nin,ITS1.rdp.fasta.nsq,ITS1.rdp.tax,ITS1.rdp.fasta.properties,logWordPrior.txt,wordConditionalProbIndexArr.txt",
+            "postprocess_db=https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data/Unite_extract_ITS1.fasta",
             "sampling_by_min=True",
         ],
+        cores=2,
     )
 
 
@@ -2793,7 +2802,9 @@ def test_frogs_normalisation(run):
             "snakemake",
             "--cores",
             "1",
-            "results/frogs/normalisation/test_dataset_normalise.biom",
+            "results/frogs/normalisation/test_dataset.biom",
+            "results/frogs/normalisation/test_dataset_25K_delS.biom",
+            "results/frogs/normalisation/test_dataset_by_min.biom",
             "--use-conda",
             "-F",
         ],
@@ -2863,7 +2874,8 @@ def test_frogs_tsv_to_biom(run):
             "snakemake",
             "--cores",
             "1",
-            "results/frogs/tsv_to_biom/test_dataset_abundance.biom",
+            "results/frogs/tsv_to_biom/test_dataset.biom",
+            "results/frogs/tsv_to_biom/test_dataset.fasta",
             "--use-conda",
             "-F",
         ],

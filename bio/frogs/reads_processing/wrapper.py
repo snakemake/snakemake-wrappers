@@ -103,7 +103,11 @@ for k, v in snakemake.params.items():
         "sample_inference",
         "extra",
     }:
-        extra_params += f" --{k} {v}"
+        flag = f"--{k.replace('_', '-')}"
+        if isinstance(v, bool):
+            extra_params += f" {flag}" if v else ""
+        else:
+            extra_params += f" {flag} {v}"
 
 # build input command
 already_contiged = snakemake.params.get("already_contiged", False)

@@ -6,6 +6,7 @@ description: >
 authors:
   - Cédric Midoux
   - Olivier Rué
+  - FROGS Team <https://frogs.inrae.fr/contact>
 input:
   - biom: The abundance BIOM file
   - fasta: Optional, the sequences FASTA file. If you use this option the sequences will be add in TSV.

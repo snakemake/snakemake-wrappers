@@ -7,13 +7,22 @@ description: >
 authors:
   - Cédric Midoux
   - Olivier Rué
+  - FROGS Team <https://frogs.inrae.fr/contact>
 notes: >-
   For this example, we use following configfile.
 
     - ``input_archive_url: https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data/test_dataset.tar.gz`` (remove ``storage.http`` if you use local files)
+    - ``input_metadata: resources/metadata.tsv``
     - ``denoising_process: swarm``
     - ``denoising_five_prim: GGCGVACGGGTGAGTAA``
     - ``denoising_three_prim: GTGCCAGCNGCNGCGG``
+    - ``R1_size: 267``
+    - ``R2_size: 266``
+    - ``min_amplicon_size: 44``
+    - ``max_amplicon_size: 490``
     - ``min_abundance: 0.00005``
-    - ``tax_db: resources/ITS1.rdp.fasta``
+    - ``tax_db: ITS1.rdp.fasta``
+    - ``tax_db_url: https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data``
+    - ``tax_db_files: bergeyTrainingTree.xml,genus_wordConditionalProbList.txt,ITS1.rdp.fasta.nhr,ITS1.rdp.fasta.nin,ITS1.rdp.fasta.nsq,ITS1.rdp.tax,ITS1.rdp.fasta.properties,logWordPrior.txt,wordConditionalProbIndexArr.txt``
+    - ``postprocess_db: https://forge.inrae.fr/FROGS/FROGS/-/raw/v5.1.0/test/data/Unite_extract_ITS1.fasta``
     - ``sampling_by_min: True``

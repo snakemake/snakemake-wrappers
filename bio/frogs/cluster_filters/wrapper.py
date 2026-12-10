@@ -31,7 +31,7 @@ params_filter = ""
 if nb_biggest_clusters:
     assert (
         isinstance(nb_biggest_clusters, int) and nb_biggest_clusters > 0
-    ), f"[frogs/cluster_filters] Invalide 'params.nb_biggest_clusters' {nb_biggest_clusters},  must be a positive integer."
+    ), f"[frogs/cluster_filters] Invalid 'params.nb_biggest_clusters' {nb_biggest_clusters},  must be a positive integer."
     params_filter += f" --nb-biggest-clusters {nb_biggest_clusters}"
 if min_sample_presence:
     assert (
@@ -47,8 +47,8 @@ if min_replicate_presence or input_replicate:
     ), f"[frogs/cluster_filters] Invalid 'params.min_replicate_presence' {min_replicate_presence}, must be a float between 0 and 1."
     params_filter += f" --replicate-tsv {input_replicate} --min-replicate-presence {min_replicate_presence}"
 if min_abundance:
-    assert (
-        (isinstance(min_abundance, float) and 0 < min_abundance <= 1) or (isinstance(min_abundance, int) and 1 < min_abundance)
+    assert (isinstance(min_abundance, float) and 0 < min_abundance <= 1) or (
+        isinstance(min_abundance, int) and 1 < min_abundance
     ), f"[frogs/cluster_filters] Invalid 'params.min_abundance' {min_abundance}, must be a float between 0 and 1 or a positive integer."
     params_filter += f" --min-abundance {min_abundance}"
 

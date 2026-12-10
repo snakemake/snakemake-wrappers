@@ -8,6 +8,7 @@ description: >
 authors:
         - Cédric Midoux
         - Olivier Rué
+        - FROGS Team <https://frogs.inrae.fr/contact>
 input:
         - archive: >
                   The tar file containing R1 file and R2 file for each sample (can be

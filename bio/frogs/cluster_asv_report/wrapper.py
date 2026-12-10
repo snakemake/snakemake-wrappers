@@ -20,7 +20,7 @@ hierarchical_clustering = snakemake.params.get("hierarchical_clustering", None)
 if hierarchical_clustering:
     assert isinstance(
         hierarchical_clustering, bool
-    ), f"[frogs/cluster_asv_report] Invalide 'params.hierarchical_clustering' {hierarchical_clustering},  must be a boolean."
+    ), f"[frogs/cluster_asv_report] Invalid 'params.hierarchical_clustering' {hierarchical_clustering},  must be a boolean."
     if hierarchical_clustering:
         params += " --hierarchical-clustering"
 
@@ -28,7 +28,7 @@ distance_method = snakemake.params.get("distance_method", None)
 if distance_method:
     assert isinstance(
         distance_method, str
-    ), f"[frogs/cluster_asv_report] Invalide 'params.distance_method' {distance_method},  must be a string."
+    ), f"[frogs/cluster_asv_report] Invalid 'params.distance_method' {distance_method},  must be a string."
     assert distance_method in [
         "euclidean",
         "cityblock",
@@ -58,7 +58,7 @@ linkage_method = snakemake.params.get("linkage_method", None)
 if linkage_method:
     assert isinstance(
         linkage_method, str
-    ), f"[frogs/cluster_asv_report] Invalide 'params.linkage_method' {linkage_method},  must be a string."
+    ), f"[frogs/cluster_asv_report] Invalid 'params.linkage_method' {linkage_method},  must be a string."
     assert linkage_method in [
         "single",
         "complete",

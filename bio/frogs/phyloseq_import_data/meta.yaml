@@ -7,6 +7,7 @@ description: >
 authors:
   - Cédric Midoux
   - Olivier Rué
+  - FROGS Team <https://frogs.inrae.fr/contact>
 input:
   - biom: The input abundance BIOM file
   - metadata: >

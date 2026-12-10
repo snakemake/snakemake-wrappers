@@ -1,10 +1,10 @@
 rule remove_chimera:
     input:
-        fasta="results/frogs/reads_processing/{project}.fasta",  # required, come from reads_processing step
         biom="results/frogs/reads_processing/{project}.biom",  # required, come from reads_processing step
+        fasta="results/frogs/reads_processing/{project}.fasta",  # required, come from reads_processing step
     output:
-        fasta="results/frogs/remove_chimera/{project}.fasta",  # output fasta without chimera
         biom="results/frogs/remove_chimera/{project}.biom",  # output biom without chimera
+        fasta="results/frogs/remove_chimera/{project}.fasta",  # output fasta without chimera
         html="results/frogs/remove_chimera/{project}.html",  # HTML report
     log:
         "logs/frogs/remove_chimera/{project}.log",

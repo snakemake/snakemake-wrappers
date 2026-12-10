@@ -28,7 +28,7 @@ organism_groups = snakemake.params.get("organism_groups", None)
 if organism_groups:
     assert isinstance(
         organism_groups, str
-    ), f"[frogs/itsx] Invalide 'params.organism_groups' {organism_groups}, must be a non-empty string."
+    ), f"[frogs/itsx] Invalid 'params.organism_groups' {organism_groups}, must be a non-empty string."
     params += f" --organism-groups {organism_groups}"
 
 region = snakemake.params.get("region", None)
