@@ -85,7 +85,7 @@ if concordant:
     extra += f" --al-conc {concordant} "
 
 
-index = os.path.commonprefix(snakemake.input.idx).rstrip(".")
+index = os.path.commonpath(snakemake.input.idx).rstrip(".")
 
 
 shell(
