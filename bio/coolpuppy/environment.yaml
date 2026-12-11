@@ -3,6 +3,6 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  - coolpuppy =1.1.0
+  - coolpuppy =1.2.0
   - setuptools =84.2.1
   - pandas =3.0.6
