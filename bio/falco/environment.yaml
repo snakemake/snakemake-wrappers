@@ -3,5 +3,5 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  - falco =2.0.3
+  - falco =2.0.4
   - snakemake-wrapper-utils =0.10.0
