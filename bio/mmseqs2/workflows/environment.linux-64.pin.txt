@@ -18,9 +18,9 @@ https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda#7
 https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.11.0-hd2095e1_0.conda#47c5c4a042f288a54654ebe79bafd1b3
 https://conda.anaconda.org/conda-forge/linux-64/libffi-3.7.0-h81df57d_1.conda#6525a0b06aa4fd390795f0740636a9dd
 https://conda.anaconda.org/conda-forge/linux-64/libiconv-1.18-h0cb94f2_3.conda#f92233bf33e24a25668bb2119e2c51f9
-https://conda.anaconda.org/conda-forge/linux-64/liblzma-5.8.3-hb03c661_1.conda#1390b7c5ac0b1d8e447bc5efa6d3c8c2
+https://conda.anaconda.org/conda-forge/linux-64/liblzma-5.8.5-h7cc23a3_0.conda#80a9f8c93cdc9aa695506875239d04b7
 https://conda.anaconda.org/conda-forge/linux-64/libmpdec-4.0.0-hb03c661_2.conda#fcfed1dc5053eb1901b66e7b1fc32588
-https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-h0737f62_101.conda#36e097bf5f1e0699e88c8ac801f2dc65
+https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.55.0-h0737f62_100.conda#58aa278e4b324ff08a42ddb01ced45bd
 https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_7.conda#9b6707e0caca917fa6ea9ee473f37a5d
 https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_1.conda#d852293faea3c04a6e896b908b43aded
 https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda#ee6c0cd80a60961a1f48aa3e0b91f986
@@ -30,7 +30,7 @@ https://conda.anaconda.org/conda-forge/linux-64/gmp-6.3.0-hfd2156b_3.conda#576e3
 https://conda.anaconda.org/conda-forge/linux-64/libasprintf-1.0-h0e23cf9_1.conda#ea259f7807b7b9691e3b75201ae1f81d
 https://conda.anaconda.org/conda-forge/linux-64/libedit-3.1.20260512-pl5321h373387f_0.conda#27dbd7e2984b8fe48e069379636ccfdd
 https://conda.anaconda.org/conda-forge/linux-64/libgettextpo-1.0-h0e23cf9_1.conda#fe7c5ca444198a8bd92726461f390b1f
-https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.1-h6154650_2.conda#1c3689772b0aeaf973f0e8edc4b5b9a9
+https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.1-h1814cea_3.conda#f04c7940220da603fbc4d09f1996e674
 https://conda.anaconda.org/conda-forge/linux-64/libxml2-16-2.15.4-hbdfff7e_2.conda#ae560cfbf62a7bdb71aec47ec4b4b133
 https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda#69c01c781e7c8190bbdaf79e3848c5ca
 https://conda.anaconda.org/conda-forge/linux-64/libxml2-2.15.4-ha7a5771_2.conda#1ba3d771830d09e1b5ec704699e78673
@@ -38,6 +38,6 @@ https://conda.anaconda.org/conda-forge/linux-64/mpfr-4.2.2-ha2cb11d_1.conda#7dcc
 https://conda.anaconda.org/conda-forge/linux-64/python-3.15.2-hbb36913_103_cp315.conda#adc888adc88eebaaba31c347c32a514c
 https://conda.anaconda.org/conda-forge/linux-64/aria2-1.37.0-h4b33fff_4.conda#95fb49dd7b23d4e788da61095ec258de
 https://conda.anaconda.org/conda-forge/linux-64/gawk-5.4.2-h3da4d68_0.conda#c647b9f35daa207b46d57abeb11b393b
-https://conda.anaconda.org/conda-forge/noarch/pip-26.3-pyh145f28c_0.conda#9694e40e7d7bfa3015c94b89e5bf5e55
+https://conda.anaconda.org/conda-forge/noarch/pip-26.3.1-pyh145f28c_0.conda#9c9f3658b68d961ae0e22b36dec97103
 https://conda.anaconda.org/bioconda/noarch/snakemake-wrapper-utils-0.10.0-pyhdfd78af_0.conda#3508b338d17b40b61bac5aabe376ec26
 https://conda.anaconda.org/bioconda/linux-64/mmseqs2-20.ae60e-he833c27_0.conda#68f973dc47e40419bf4c6afb21a63bc1
