@@ -1,0 +1,25 @@
+name: kraken2 classify
+description: Classify metagenomic sequences with Kraken2.
+url: https://github.com/DerrickWood/kraken2
+authors:
+  - Alessandro Leone
+input:
+  - fq1: Path to input FASTQ file(s) (single-end or read 1 of paired-end).
+  - fq2: (optional) Path to read 2 FASTQ file(s) for paired-end input.
+  - hash: Path (or list of paths for multiple databases) to Kraken2 ``hash.k2d`` file(s).
+  - opts: Path (or list of paths for multiple databases) to Kraken2 ``opts.k2d`` file(s).
+  - taxo: Path (or list of paths for multiple databases) to Kraken2 ``taxo.k2d`` file(s).
+output:
+  - report: (optional) Kraken2 report file with aggregate counts per taxon (compressed automatically if ending in ``.gz``, ``.bz2``, or ``.xz``).
+  - classif: (optional) Per-read classification output file (compressed automatically if ending in ``.gz``, ``.bz2``, or ``.xz``).
+  - classified_out: (optional) FASTQ file(s) of classified reads (2 files for paired-end; compressed automatically if ending in ``.gz``, ``.bz2``, or ``.xz``).
+  - unclassified_out: (optional) FASTQ file(s) of unclassified reads (2 files for paired-end; compressed automatically if ending in ``.gz``, ``.bz2``, or ``.xz``).
+params:
+  - extra: (optional) Additional arguments passed to ``k2 classify``.
+notes: |
+  Supports single-end and paired-end reads, as well as classifying against one or multiple databases.
+  Paired-end mode is activated automatically when ``fq2`` is provided.
+  Input files may be gzip, bzip2, or xz compressed.
+  For each database, ``hash``, ``opts``, and ``taxo`` must point to ``hash.k2d``, ``opts.k2d``, and ``taxo.k2d`` in the same directory.
+  Multi-database classification additionally requires ``seqid2taxid.map`` and ``taxonomy/{names,nodes}.dmp`` in the database directories, as required by ``k2 classify``.
+  Paired-end ``classified_out`` / ``unclassified_out`` with multiple databases is rejected because of an upstream bug in Kraken2 2.17.1 (``k2 process_paired``).
