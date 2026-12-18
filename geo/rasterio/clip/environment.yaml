@@ -3,7 +3,7 @@ channels:
   - nodefaults
 dependencies:
   - rasterio =1.5.2
-  - libgdal-arrow-parquet =3.13.3
+  - libgdal-arrow-parquet =3.13.4
   - geopandas =1.2.1
   - pyarrow =26.0.1
   - pyproj =3.8.0
