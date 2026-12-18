@@ -3,5 +3,5 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  - trimmomatic =0.41
+  - trimmomatic =0.42
   - snakemake-wrapper-utils =0.10.0
