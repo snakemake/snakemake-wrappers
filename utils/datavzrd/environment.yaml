@@ -2,7 +2,7 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - datavzrd =2.80.1
+  - datavzrd =2.80.2
   - yte
   - numpy
   - pandas
