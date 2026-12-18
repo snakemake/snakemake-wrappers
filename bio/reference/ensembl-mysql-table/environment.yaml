@@ -5,5 +5,5 @@ channels:
 dependencies:
   - r-nanoparquet =0.5.2
   - r-tidyverse =2.0.0
-  - r-dbplyr =2.6.0
+  - r-dbplyr =2.6.1
   - r-rmariadb =1.4.0
