@@ -3,5 +3,5 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  - go-yq =4.53.3
-  - snakemake-wrapper-utils =0.9.0
+  - go-yq =4.55.1
+  - snakemake-wrapper-utils =0.10.0

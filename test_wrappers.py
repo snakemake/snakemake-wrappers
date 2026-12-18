@@ -336,7 +336,6 @@ def test_meta_alignoth_report(run):
     )
 
 
-
 def test_miller(run):
     run(
         "utils/miller",
@@ -641,6 +640,17 @@ def test_sickle_se(run):
     )
 
 
+def test_minibwa_index(run):
+    run(
+        "bio/minibwa/index",
+        [
+            "snakemake",
+            "index/genome.l2b",
+            "meth_index.l2b",
+        ],
+    )
+
+
 def test_bwameth_memx(run):
     run(
         "bio/bwameth/memx",
@@ -661,8 +671,8 @@ def test_bwameth_index(run):
         "bio/bwameth/index",
         [
             "snakemake",
-            "genome.fasta.bwameth.c2t.sa",
-            "genome.fasta.bwameth.c2t.0123",
+            "mem/genome.fasta.bwameth.c2t.sa",
+            "mem2/genome.fasta.bwameth.c2t.0123",
         ],
     )
 
@@ -990,16 +1000,15 @@ def test_adapterremoval(run):
         "bio/adapterremoval",
         [
             "snakemake",
-            "trimmed/pe/a_R1.fastq.gz",
-            "trimmed/pe/a_R2.fastq.gz",
-            "trimmed/pe/a.singleton.fastq.gz",
-            "trimmed/pe/a.collapsed.fastq.gz",
-            "trimmed/pe/a.collapsed_trunc.fastq.gz",
-            "trimmed/pe/a.discarded.fastq.gz",
-            "stats/pe/a.settings",
             "trimmed/se/a.fastq.gz",
             "trimmed/se/a.discarded.fastq.gz",
-            "stats/se/a.settings",
+            "stats/se/a.json",
+            "trimmed/pe/a_R1.fastq.gz",
+            "trimmed/pe/a_R2.fastq.gz",
+            "trimmed/pe/a.merged.fastq.gz",
+            "trimmed/pe/a.singleton.fastq.gz",
+            "trimmed/pe/a.discarded.fastq.gz",
+            "stats/pe/a.html",
         ],
     )
 
@@ -1222,6 +1231,21 @@ def test_csvtk(run):
             "csvtk/split/table-ENSG01.csv": "expected/split/table-ENSG01.csv",
             "csvtk/stats.txt": "expected/stats.txt",
             "csvtk/uniq.txt": "expected/uniq.txt",
+        },
+    )
+
+
+def test_xan(run):
+    run(
+        "utils/xan/run",
+        [
+            "snakemake",
+            "processed_through_script.csv",
+            "processed_through_expression.csv",
+        ],
+        compare_results_with_expected={
+            "processed_through_script.csv": "expected/total_reads.csv",
+            "processed_through_expression.csv": "expected/total_fragments.csv",
         },
     )
 
@@ -2784,10 +2808,21 @@ def test_mageck_mle(run):
         ],
     )
 
+
 def test_mageck_test(run):
     run(
         "bio/mageck/test",
         ["snakemake", "RRA.tsv"],
+    )
+
+
+def test_dotmatch_crispr_count(run):
+    run(
+        "bio/dotmatch/crispr-count",
+        ["snakemake", "counts.mageck.tsv"],
+        compare_results_with_expected={
+            "counts.mageck.tsv": "expected_counts.mageck.tsv",
+        },
     )
 
 
@@ -2931,7 +2966,7 @@ def test_ngsderive(run):
             "A.strandedness.tsv",
             "A.encoding.tsv",
             "A.junctions.tsv",
-            "junctions/A.rg.bam.junctions.tsv",
+            "results/junctions/A.rg.bam.junctions.tsv",
             "A.endedness.tsv",
         ],
     )
@@ -3336,7 +3371,6 @@ def test_samtools_fastx(run):
             "a.2.fasta": "expected/a.2.fasta",
             "a.0.fasta": "expected/a.0.fasta",
         },
-
     )
 
 
@@ -3435,11 +3469,11 @@ def test_star_align(run):
     os.makedirs("bio/star/align/test/index", exist_ok=True)
     try:
         subprocess.check_call(
-            "mamba env create --file bio/star/align/environment.yaml -n star-env",
+            "conda env create --file bio/star/align/environment.yaml -n star-env",
             shell=True,
         )
         subprocess.check_call(
-            "bash -l -c 'source $(dirname $(dirname $(which mamba)))/bin/activate star-env; STAR --genomeDir "
+            "bash -l -c 'source $(dirname $(dirname $(which conda)))/bin/activate star-env; STAR --genomeDir "
             "bio/star/align/test/index "
             "--genomeFastaFiles bio/star/align/test/genome.fasta "
             "--runMode genomeGenerate "
@@ -3618,7 +3652,6 @@ def test_cairosvg(run):
     run("utils/cairosvg", ["snakemake", "pca.pdf"])
 
 
-
 def test_runiq(run):
     run(
         "utils/runiq",
@@ -3695,7 +3728,6 @@ def test_salmon_quant(run):
             "salmon_pe/a/quant.sf",
             "salmon_pe_multi/ab_pe_x_transcriptome/quant.sf",
             "salmon_se/a_se_x_transcriptome/quant.sf",
-            "salmon_se_bz2/a_se_x_transcriptome/quant.sf",
         ],
         cores=2,
     )
@@ -4496,9 +4528,9 @@ def test_bismark(run):
             "results/bismark/b_genome.bam",
         ],
         # Nulcoetide stats file not being generated. Maybe in future versions?
-        #compare_results_with_expected={
+        # compare_results_with_expected={
         #    "results/bismark/b_genome.nucleotide_stats.txt": "expected/b_genome.nucleotide_stats.txt",
-        #},
+        # },
     )
 
 
@@ -4947,6 +4979,21 @@ def test_verifybamid2(run):
     )
 
 
+def test_rbt_fastq_split(run):
+    run(
+        "bio/rbt/fastq_split",
+        ["snakemake", "e.fq", "c.fq.gz", "a.fq"],
+        cores=2,
+        compare_results_with_expected={
+            "a.fq": "expected/a.fq",
+            "b.fq": "expected/b.fq",
+            "d.fq": "expected/d.fq",
+            "e.fq": "expected/a.fq",
+            "f.fq": "expected/b.fq",
+        },
+    )
+
+
 def test_rbt_csvreport(run):
     run(
         "bio/rbt/csvreport",
@@ -5380,6 +5427,14 @@ def test_mofa2_plotting(run):
     run("bio/mofa2/plotting", ["snakemake"])
 
 
+def test_mofaflex_training(run):
+    run("bio/mofaflex/training", ["snakemake", "shrunk_data.h5"])
+
+
+def test_mofaflex_plotting(run):
+    run("bio/mofaflex/plotting", ["snakemake", "results/shrunk_data_weights.pdf"])
+
+
 def test_go_yq(run):
     run(
         "utils/go-yq",
@@ -5509,4 +5564,19 @@ def test_nanovar(run):
             "calls/b.vcf",
         ],
         cores=4,
+    )
+
+
+def test_spatialcontinuum(run):
+    run(
+        "bio/spatialcontinuum",
+        [
+            "snakemake",
+            "results/cri_report.txt",
+            "results/cohort_output.tsv",
+        ],
+        compare_results_with_expected={
+            "results/cri_report.txt": "expected_cri_report.txt",
+            "results/cohort_output.tsv": "expected_cohort_output.tsv",
+        },
     )
