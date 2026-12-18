@@ -4,4 +4,4 @@ channels:
   - nodefaults
 dependencies:
   - trinity =2.16.5
-  - salmon =2.12.0
+  - salmon =2.13.0
