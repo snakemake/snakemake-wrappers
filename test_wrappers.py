@@ -2636,6 +2636,223 @@ def test_freebayes(run):
         )
 
 
+def test_frogs_affiliation_filters(run):
+    for mode in ["mask", "delete"]:
+        run(
+            "bio/frogs/affiliation_filters",
+            [
+                "snakemake",
+                "--cores",
+                "1",
+                f"results/frogs/affiliation_filters/test_dataset_{mode}.biom",
+                "--use-conda",
+                "-F",
+            ],
+        )
+
+
+def test_frogs_affiliation_report(run):
+    run(
+        "bio/frogs/affiliation_report",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/affiliation_report/test_dataset.html",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_affiliation_postprocess(run):
+    run(
+        "bio/frogs/affiliation_postprocess",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/affiliation_postprocess/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_biom_to_stdBiom(run):
+    run(
+        "bio/frogs/biom_to_stdBiom",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/biom_to_stdBiom/test_dataset_std.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_biom_to_tsv(run):
+    run(
+        "bio/frogs/biom_to_tsv",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/biom_to_tsv/test_dataset_abundance.tsv",
+            "results/frogs/biom_to_tsv/test_dataset_multihits.tsv",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_cluster_filters(run):
+    run(
+        "bio/frogs/cluster_filters",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/cluster_filters/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_cluster_asv_report(run):
+    run(
+        "bio/frogs/cluster_asv_report",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/cluster_asv_report/test_dataset.html",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_reads_processing(run):
+    for source in ["archive", "R1R2"]:
+        for process in ["swarm"]:  # ["swarm", "dada2"]:
+            run(
+                "bio/frogs/reads_processing",
+                [
+                    "snakemake",
+                    "--cores",
+                    "1",
+                    f"results/frogs/reads_processing/{source}/{process}/test_dataset.biom",
+                    "--use-conda",
+                    "-F",
+                ],
+            )
+
+
+def test_frogs_itsx(run):
+    run(
+        "bio/frogs/itsx",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/itsx/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_normalisation(run):
+    run(
+        "bio/frogs/normalisation",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/normalisation/test_dataset.biom",
+            "results/frogs/normalisation/test_dataset_25K_delS.biom",
+            "results/frogs/normalisation/test_dataset_by_min.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_phyloseq_import_data(run):
+    run(
+        "bio/frogs/phyloseq_import_data",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/phyloseq_import_data/test_dataset.Rdata",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_remove_chimera(run):
+    run(
+        "bio/frogs/remove_chimera",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/remove_chimera/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_taxonomic_affiliation(run):
+    run(
+        "bio/frogs/taxonomic_affiliation",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/taxonomic_affiliation/test_dataset.biom",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_tree(run):
+    run(
+        "bio/frogs/tree",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/tree/test_dataset.nwk",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
+def test_frogs_tsv_to_biom(run):
+    run(
+        "bio/frogs/tsv_to_biom",
+        [
+            "snakemake",
+            "--cores",
+            "1",
+            "results/frogs/tsv_to_biom/test_dataset.biom",
+            "results/frogs/tsv_to_biom/test_dataset.fasta",
+            "--use-conda",
+            "-F",
+        ],
+    )
+
+
 @pytest.mark.skip(reason="needs valid token since all datasets are controled")
 def test_gdc_api_bam_slicing(run):
     def check_log(log):

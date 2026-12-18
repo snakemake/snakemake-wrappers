@@ -1,0 +1,28 @@
+name: frogs_itsx
+url: https://frogs.toulouse.inrae.fr/
+description: >
+  `FROGS <https://frogs.toulouse.inrae.fr/>`_
+  Detects and extracts ITS sequences using FROGS ``itsx.py`` function.
+authors:
+  - Cédric Midoux
+  - Olivier Rué
+  - FROGS Team <https://frogs.inrae.fr/contact>
+input:
+  - biom: The BIOM abundance file for clusters by sample
+  - fasta: The FASTA cluster sequences
+output:
+  - biom: The BIOM abundance file
+  - fasta: The FASTA sequences file
+  - removed_sequences: The FASTA sequences file removed
+  - html: The HTML file containing the graphs
+params:
+  - organism_groups: >
+      Reduce ITSx scan to specified organim groups. (``F`` for *Fungi*
+      only by default)
+  - region: >
+      Which fungal ITS region is targeted and trimmed: either ``ITS1`` or
+      ``ITS2``. Mutually exclusive with ``params.check_its_only``. (None by
+      default)
+  - check_its_only: >
+      Check only if sequences seem to be an ITS. Mutually exclusive
+      with ``params.region``. (False by default)
