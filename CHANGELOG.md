@@ -1,5 +1,30 @@
 # Changelog
 
+## [9.20.2](https://github.com/snakemake/snakemake-wrappers/compare/v9.20.1...v9.20.2) (2026-12-25)
+
+
+### Performance Improvements
+
+* autobump bio/deseq2/deseqdataset/environment.yaml ([#6375](https://github.com/snakemake/snakemake-wrappers/issues/6375)) ([e8b3c45](https://github.com/snakemake/snakemake-wrappers/commit/e8b3c45aa43323ba633f1c9ce7e16500ce69b9ae))
+* autobump bio/dotmatch/crispr-count/environment.yaml ([#6376](https://github.com/snakemake/snakemake-wrappers/issues/6376)) ([8013740](https://github.com/snakemake/snakemake-wrappers/commit/801374025f06332b64764fa21e99c611b8b9bf01))
+* autobump bio/genometools/gff3/environment.yaml ([#6378](https://github.com/snakemake/snakemake-wrappers/issues/6378)) ([462da06](https://github.com/snakemake/snakemake-wrappers/commit/462da06274ebad481b25f32b5bbd34dd6c955ba0))
+* autobump bio/genometools/gff3validator/environment.yaml ([#6377](https://github.com/snakemake/snakemake-wrappers/issues/6377)) ([02b5795](https://github.com/snakemake/snakemake-wrappers/commit/02b57953ba35ab7b5d36205ce09b001ea4c80f26))
+* autobump bio/last/lastal/environment.yaml ([#6379](https://github.com/snakemake/snakemake-wrappers/issues/6379)) ([730e1e0](https://github.com/snakemake/snakemake-wrappers/commit/730e1e07e5d9056a2f6fdd00de513bb127ca664e))
+* autobump bio/last/lastdb/environment.yaml ([#6380](https://github.com/snakemake/snakemake-wrappers/issues/6380)) ([ec9993b](https://github.com/snakemake/snakemake-wrappers/commit/ec9993b887efd2286b8ba3f51f7599072b167e36))
+* autobump bio/megahit/environment.yaml ([#6382](https://github.com/snakemake/snakemake-wrappers/issues/6382)) ([2f8e6d6](https://github.com/snakemake/snakemake-wrappers/commit/2f8e6d6c0d689905105943beb4c4a8bbb75a23db))
+* autobump bio/trinity/environment.yaml ([#6384](https://github.com/snakemake/snakemake-wrappers/issues/6384)) ([9f9c39b](https://github.com/snakemake/snakemake-wrappers/commit/9f9c39b7e0a18d92fd5d823dca2a0f3e06ddda81))
+* autobump bio/tximport/environment.yaml ([#6383](https://github.com/snakemake/snakemake-wrappers/issues/6383)) ([9125680](https://github.com/snakemake/snakemake-wrappers/commit/9125680093a89ee3b3786fc648b41ec8bcc7208f))
+* autobump bio/vg/autoindex/environment.yaml ([#6390](https://github.com/snakemake/snakemake-wrappers/issues/6390)) ([2d89a16](https://github.com/snakemake/snakemake-wrappers/commit/2d89a161fbf2ccd6d188606abfd62b75fc41177e))
+* autobump bio/vg/construct/environment.yaml ([#6392](https://github.com/snakemake/snakemake-wrappers/issues/6392)) ([629c3b3](https://github.com/snakemake/snakemake-wrappers/commit/629c3b3dc33e1ca08686cca302d19f5b42d5665e))
+* autobump bio/vg/giraffe/environment.yaml ([#6387](https://github.com/snakemake/snakemake-wrappers/issues/6387)) ([0302e8f](https://github.com/snakemake/snakemake-wrappers/commit/0302e8fb5c8cc6205ad15748302ac2826d90ee4e))
+* autobump bio/vg/ids/environment.yaml ([#6389](https://github.com/snakemake/snakemake-wrappers/issues/6389)) ([95a2c45](https://github.com/snakemake/snakemake-wrappers/commit/95a2c45036b5d449a7bb9c7f29e610e1adeb7ee8))
+* autobump bio/vg/kmers/environment.yaml ([#6386](https://github.com/snakemake/snakemake-wrappers/issues/6386)) ([eec33c3](https://github.com/snakemake/snakemake-wrappers/commit/eec33c3236172e552860d5c76fcc5735c05ff1fb))
+* autobump bio/vg/merge/environment.yaml ([#6391](https://github.com/snakemake/snakemake-wrappers/issues/6391)) ([a5aa30d](https://github.com/snakemake/snakemake-wrappers/commit/a5aa30d0af09b78d61418f10caa0aed5a94485bf))
+* autobump bio/vg/prune/environment.yaml ([#6388](https://github.com/snakemake/snakemake-wrappers/issues/6388)) ([88984d4](https://github.com/snakemake/snakemake-wrappers/commit/88984d4aa0a9b0c863016f90e76db0de596e01c8))
+* autobump bio/vg/sim/environment.yaml ([#6385](https://github.com/snakemake/snakemake-wrappers/issues/6385)) ([0894812](https://github.com/snakemake/snakemake-wrappers/commit/08948122b0531a8134d7b06a4407f30f88de16f0))
+* autobump utils/miller/environment.yaml ([#6381](https://github.com/snakemake/snakemake-wrappers/issues/6381)) ([6f5cb72](https://github.com/snakemake/snakemake-wrappers/commit/6f5cb72fdb1cb50b47d4b5115de3b3c8b3364ddc))
+* autobump wrappers in meta/bio/calc_consensus_reads/meta_wrapper.smk ([#6373](https://github.com/snakemake/snakemake-wrappers/issues/6373)) ([54bad34](https://github.com/snakemake/snakemake-wrappers/commit/54bad34cd05ca2c015914052ffc2d56e575a31de))
+
 ## [9.20.1](https://github.com/snakemake/snakemake-wrappers/compare/v9.20.0...v9.20.1) (2026-12-18)
 
 
