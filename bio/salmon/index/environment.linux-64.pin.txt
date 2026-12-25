@@ -3,7 +3,7 @@
 # platform: linux-64
 # created-by: conda 24.9.2
 @EXPLICIT
-https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_8.conda#67bdb8e76d3bec81156cb2c710969894
+https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_10.conda#bf4c46a4dd4a9451faa0829433aa37ca
 https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#a9f577daf3de00bca7c3c76c0ecbd1de
-https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_8.conda#0301913580532546d44d35f917044f76
-https://conda.anaconda.org/bioconda/linux-64/salmon-2.13.0-hfa8f182_0.conda#df9fcf8911b0cfcc6bd1008826f8d084
+https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_10.conda#dbef2e45329b079f4d861b667eb59146
+https://conda.anaconda.org/bioconda/linux-64/salmon-2.14.0-hfa8f182_0.conda#03506fabbd4ff135d1c4ae7094b74a01
