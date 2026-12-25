@@ -9,7 +9,7 @@ rule salmon_decoy_sequences:
     log:
         "decoys.log",
     wrapper:
-        "v6.0.0/bio/salmon/decoys"
+        "v9.20.1/bio/salmon/decoys"
 
 
 rule salmon_index_gentrome:
