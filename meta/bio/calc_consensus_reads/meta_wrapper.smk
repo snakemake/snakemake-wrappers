@@ -68,7 +68,7 @@ rule sort_skipped_reads:
     # Samtools takes additional threads through its option -@
     threads: 8  # This value - 1 will be sent to -@.
     wrapper:
-        "v9.19.5/bio/samtools/sort"
+        "v9.20.1/bio/samtools/sort"
 
 
 rule mark_duplicates_skipped:
