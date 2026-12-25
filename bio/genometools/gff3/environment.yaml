@@ -3,4 +3,4 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  - genometools-genometools =1.6.6
+  - genometools-genometools =1.6.7
