@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ReproDiff" tests="1" failures="1" errors="0" skipped="0">
+  <testcase classname="ReproDiff" name="Run 1"><failure message="Review required">Baseline=3 Retained=1 Lost=1 Reversed=1 Gained=1 Unresolved=0 Unpaired=0 Comparable=4 Unknown=0 Unmatched=0 MissingChanges=0</failure><system-out>Baseline=3 Retained=1 Lost=1 Reversed=1 Gained=1 Unresolved=0 Unpaired=0 Comparable=4 Unknown=0 Unmatched=0 MissingChanges=0</system-out></testcase>
+</testsuite>
