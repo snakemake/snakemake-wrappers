@@ -1,0 +1,21 @@
+name: ReproDiff
+description: |
+  Compare complete differential expression result tables for the same contrast
+  across two pipeline runs. Report lost, gained and reversed calls.
+url: https://reprodiff.pages.dev/pipelines
+authors:
+  - Donncha O'Toole
+input:
+  - baseline: Reference CSV or TSV with feature IDs, log2 fold changes and adjusted p-values.
+  - candidate: New CSV or TSV for the same samples and contrast direction.
+  - policy: Optional ReproDiff policy JSON bound to the exact baseline.
+output:
+  - summary: Markdown summary of the comparison.
+  - multiqc: Optional MultiQC custom content JSON. Use a filename ending in _mqc.json for automatic discovery.
+  - junit: Optional JUnit XML with a test failure when review is needed.
+params:
+  - extra: Optional threshold arguments such as --alpha 0.05 or --min 1. Omit these when supplying a policy.
+notes: |
+  The wrapper runs in advisory mode. Changes are recorded in the reports without
+  stopping the workflow. Invalid input fails the job. Use one comparison per
+  MultiQC report. The aggregate outputs omit feature IDs and file names.

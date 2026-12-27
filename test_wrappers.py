@@ -5580,3 +5580,14 @@ def test_spatialcontinuum(run):
             "results/cohort_output.tsv": "expected_cohort_output.tsv",
         },
     )
+
+
+def test_reprodiff(run):
+    run(
+        "bio/reprodiff",
+        ["snakemake", "reports/changes.md", "reports/control.md"],
+        compare_results_with_expected={
+            "tests/changes.xml": "expected/changes.xml",
+            "reports/control.md": "expected/control.md",
+        },
+    )

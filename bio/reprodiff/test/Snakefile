@@ -1,0 +1,26 @@
+rule compare:
+    input:
+        baseline="baseline.tsv",
+        candidate="candidate.tsv",
+    output:
+        summary="reports/changes.md",
+        multiqc="qc/changes_mqc.json",
+        junit="tests/changes.xml",
+    log:
+        "logs/changes.log",
+    params:
+        extra="--alpha 0.05",
+    wrapper:
+        "master/bio/reprodiff"
+
+
+rule unchanged:
+    input:
+        baseline="baseline.tsv",
+        candidate="baseline.tsv",
+    output:
+        summary="reports/control.md",
+    log:
+        "logs/control.log",
+    wrapper:
+        "master/bio/reprodiff"
