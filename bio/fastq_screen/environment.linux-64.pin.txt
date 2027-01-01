@@ -51,7 +51,7 @@ https://conda.anaconda.org/conda-forge/linux-64/xz-5.8.5-h82af818_0.conda#f839b5
 https://conda.anaconda.org/conda-forge/linux-64/libfreetype-2.15.0-hfc2019e_2.conda#aba7a07452cdc8317d4c4c57b1d55e05
 https://conda.anaconda.org/conda-forge/linux-64/libxml2-2.15.4-he62e462_2.conda#33b6d99de3851b7546770c55683efb19
 https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.55.0-h3eb755c_0.conda#7f9a9a172f01fbaa0a900dfb8984dc4b
-https://conda.anaconda.org/conda-forge/linux-64/fontconfig-2.18.4-h4db4eae_0.conda#794ed3b23b32d04f9cb91e4e0df140dd
+https://conda.anaconda.org/conda-forge/linux-64/fontconfig-2.19.0-h4db4eae_0.conda#5bae6d505acc026147695568e217d8b5
 https://conda.anaconda.org/conda-forge/linux-64/libhwloc-2.15.0-default_hd7c4d0c_1001.conda#66c755b3bd9ec82308fa6ec7674f473f
 https://conda.anaconda.org/conda-forge/linux-64/python-3.6.15-hb7a2778_0_cpython.tar.bz2#2263dbd2d8116aa8dd974602faabb1a2
 https://conda.anaconda.org/bioconda/linux-64/bowtie2-2.3.4.3-py36h2d50403_0.tar.bz2#9a2e649a116a4f345f691de31efc3cec
