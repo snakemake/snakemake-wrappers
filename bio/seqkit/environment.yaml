@@ -3,6 +3,6 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  - seqkit =2.14.0
+  - seqkit =2.15.0
   - htslib =1.25
   - snakemake-wrapper-utils =0.10.0
