@@ -53,7 +53,7 @@ https://conda.anaconda.org/conda-forge/linux-64/aws-c-cal-0.9.14-h2aa3ae6_4.cond
 https://conda.anaconda.org/conda-forge/linux-64/aws-c-compression-0.3.2-h720e601_4.conda#c9be3f5854f349ae77a1a174b59e11a8
 https://conda.anaconda.org/conda-forge/linux-64/aws-c-sdkutils-0.2.7-h720e601_2.conda#816f62fa82532118ebb2398382090945
 https://conda.anaconda.org/conda-forge/linux-64/aws-checksums-0.2.10-h720e601_4.conda#24ee781effc5779206a80139323c9caf
-https://conda.anaconda.org/conda-forge/linux-64/charls-2.4.5-hd2095e1_0.conda#ab6f6854c2fa8e7dda0ecd4d2ab22162
+https://conda.anaconda.org/conda-forge/linux-64/charls-2.4.7-hd2095e1_0.conda#c0468d07346f5eb722fa93ad69355728
 https://conda.anaconda.org/conda-forge/linux-64/gflags-2.3.1-hee9eb32_1.conda#9fc2378c438c4855912b4920f1ce4a06
 https://conda.anaconda.org/conda-forge/linux-64/jxrlib-1.1-hd590300_3.conda#5aeabe88534ea4169d4c49998f293d6c
 https://conda.anaconda.org/conda-forge/linux-64/lerc-4.3.0-he78707d_0.conda#78908f9592dbe2cebd57082bf8c57000
@@ -86,7 +86,7 @@ https://conda.anaconda.org/conda-forge/linux-64/brotli-bin-1.2.1-h9908984_1.cond
 https://conda.anaconda.org/conda-forge/linux-64/brunsli-0.1-hd1e3526_2.conda#5948f4fead433c6e5c46444dbfb01162
 https://conda.anaconda.org/conda-forge/linux-64/c-blosc2-3.3.5-hea3f660_0.conda#cca490d93e9ca32e2605d9141e189caa
 https://conda.anaconda.org/conda-forge/linux-64/glog-0.7.1-h6f85326_2.conda#ad4694aa42bcc839b72c34a70254c424
-https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.5-h60a1d8a_1.conda#bade7b1a7f7c413ecae2af655216eb63
+https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.5-h60a1d8a_2.conda#08d5b6843dde5f7a9face20285629e0d
 https://conda.anaconda.org/conda-forge/linux-64/libavif16-1.4.2-h0563ae5_7.conda#825dbd9b888b33c6e3e9aa77f4d767d1
 https://conda.anaconda.org/conda-forge/linux-64/libfreetype6-2.15.0-h2c64f3f_2.conda#73897c4e34ea470cbbe68ccd52d61c8d
 https://conda.anaconda.org/conda-forge/linux-64/libjxl-0.12.0-heb2dce7_4.conda#8770a39fd4c5559357efc7cdb8f0c742
@@ -199,7 +199,7 @@ https://conda.anaconda.org/conda-forge/linux-64/azure-storage-files-datalake-cpp
 https://conda.anaconda.org/conda-forge/noarch/bokeh-3.10.2-pyhd8ed1ab_0.conda#49e589dfaa089bba821c2ee2871e477b
 https://conda.anaconda.org/conda-forge/linux-64/libgoogle-cloud-storage-3.8.0-hdbdcf42_0.conda#84a8d5a661792da2127ab908b5ae83ef
 https://conda.anaconda.org/conda-forge/linux-64/matplotlib-base-3.10.9-py312he3d6523_0.conda#7d499b5b6d150f133800dc3a582771c7
-https://conda.anaconda.org/bioconda/noarch/pyfaidx-0.9.4-pyhdfd78af_0.conda#0784e84a29c3147216c1bd4432530a48
+https://conda.anaconda.org/bioconda/noarch/pyfaidx-0.9.5-pyhdfd78af_0.conda#4e12ff98569fa65a8dc246fbb561b8ae
 https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda#4a85203c1d80c1059086ae860836ffb9
 https://conda.anaconda.org/conda-forge/linux-64/scikit-learn-1.10.0-np2py312h91ec553_0.conda#a04705067e8348d9b2bd21611380ee05
 https://conda.anaconda.org/conda-forge/noarch/tifffile-2026.3.3-pyhd8ed1ab_0.conda#cecacab21bc8f4ed17fac11bc8b08cf0
