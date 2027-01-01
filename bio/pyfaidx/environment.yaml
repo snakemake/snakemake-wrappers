@@ -3,5 +3,5 @@ channels:
   - bioconda
   - nodefaults
 dependencies:
-  - pyfaidx =0.9.4
+  - pyfaidx =0.9.5
   - snakemake-wrapper-utils =0.10.0
