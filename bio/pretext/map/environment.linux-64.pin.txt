@@ -32,7 +32,7 @@ https://conda.anaconda.org/conda-forge/linux-64/libedit-3.1.20260512-pl5321h3733
 https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.72.0-hc5e5977_0.conda#472eb1c92b08be49d612efafb9732a4f
 https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.1-h1814cea_3.conda#f04c7940220da603fbc4d09f1996e674
 https://conda.anaconda.org/bioconda/linux-64/pretextmap-1.1.0-hc52dbad_0.conda#534edcd00fb4d90decea10114956cab1
-https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.5-h60a1d8a_1.conda#bade7b1a7f7c413ecae2af655216eb63
+https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.5-h60a1d8a_2.conda#08d5b6843dde5f7a9face20285629e0d
 https://conda.anaconda.org/conda-forge/linux-64/libpsl-0.23.3-h7fe8442_0.conda#69a440e3b440f72a06f924519b82b617
 https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.55.0-hf739112_0.conda#42998cad7131a280750b178b7950d6a8
 https://conda.anaconda.org/conda-forge/linux-64/libcurl-8.24.0-h4c5f8ca_0.conda#ac17791573d3642c0bf3debec61d4278
